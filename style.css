@@ -1,0 +1,1988 @@
+
+        /* --- Theme Variables --- */
+        /* --- Base Variables (don't change with theme) --- */
+        :root {
+            /* ✨ توحيد التصميم: استخدام لوحة ألوان شاشة تسجيل الدخول الاحترافية */
+            --primary-color: #1e4620;      /* Dark Military Green */
+            --secondary-color: #2e7031;    /* Lighter Military Green */
+            --accent-color: #d4af37;       /* Gold Accent */
+            --text-color: #e8e6e1; /* Off-white/Light Beige */
+            --bg-overlay-color: rgba(25, 28, 23, 0.95); /* Very Dark Olive Overlay */
+            --success-color: #5a9c5a; /* Muted Green */
+            --warning-color: #f0ad4e; /* Amber */
+            --danger-color: #d9534f; /* Muted Red */
+            --sidebar-width: 250px;
+            --header-height: 60px;
+            --border-radius: 12px; /* ✨ [NEW] Centralized border radius */
+            /* ✨ [NEW] Add dark color from login theme for consistency */
+            --glow-color: rgba(212, 175, 55, 0.6); /* Gold Glow */
+            --dark-color: #0f2910;         /* Very Dark Green from Login */
+        }
+
+        /* ✨ [NEW] Midnight Blue Theme */
+        body[data-theme="midnight-blue"] {
+            --primary-color: #2c3e50; /* Dark Slate Blue */
+            --secondary-color: #34495e; /* Lighter Slate Blue */
+            --accent-color: #3498db; /* Bright Blue */
+            --text-color: #ecf0f1; /* Light Grey */
+            --bg-overlay-color: rgba(20, 30, 40, 0.95); /* Very Dark Blue Overlay */
+        }
+
+        /* ✨ [NEW] Desert Storm Theme */
+        body[data-theme="desert-storm"] {
+            --primary-color: #a1887f; /* Muted Brown */
+            --secondary-color: #795548; /* Darker Brown */
+            --accent-color: #ffab40; /* Amber/Orange */
+            --text-color: #f5f5f5; /* Off-white */
+            --bg-overlay-color: rgba(49, 38, 33, 0.95); /* Very Dark Brown Overlay */
+        }
+
+        /* ✨ [NEW] Forest Camo Theme */
+        body[data-theme="forest-camo"] {
+            --primary-color: #2e4636; /* Dark Forest Green */
+            --secondary-color: #3a5a40; /* Lighter Forest Green */
+            --accent-color: #a3b18a; /* Sage Green */
+            --text-color: #dad7cd; /* Light Beige */
+            --bg-overlay-color: rgba(20, 30, 25, 0.95); /* Very Dark Green Overlay */
+        }
+
+        @font-face {
+            font-family: 'Unikurd Web';
+            /* ✨ تحسين: إضافة صيغة WOFF2 المضغوطة لتحميل أسرع، مع الاحتفاظ بـ TTF كبديل. */
+            src: url('fonts/Unikurd Web.woff2') format('woff2'),
+                 url('fonts/Unikurd Web.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap; /* ✨ إصلاح: منع حظر عرض النص أثناء تحميل الخط. */
+        }
+
+        * {
+            font-family: 'Unikurd Web', sans-serif;
+        }
+
+        body {
+            /* ✨ توحيد التصميم: استخدام نفس خلفية شاشة تسجيل الدخول الاحترافية */
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%) !important;
+            background-attachment: fixed;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: linear-gradient(to right, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-bottom: 2px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .header-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-left: auto;
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--accent-color); /* ✨ تم تغيير الحد ليتناسب مع الثيم */
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%; /* Kept as 50% for circular buttons */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 0 12px var(--accent-color); /* ✨ إضافة توهج ليتناسب مع الثيم */
+        }
+
+        .header-divider {
+            width: 1px;
+            height: 25px;
+            background-color: var(--secondary-color);
+            margin: 0 5px;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: var(--header-height);
+            bottom: 0;
+            right: 0;
+            width: var(--sidebar-width);
+            background: var(--dark-color);
+            border-left: 2px solid var(--accent-color);
+            color: white;
+            overflow-y: auto;
+            z-index: 900;
+            transition: all 0.3s;
+        }
+
+        .sidebar-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-right: 3px solid transparent;
+        }
+
+        .sidebar-item:hover, .sidebar-item.active {
+            background: var(--primary-color);
+            border-right-color: var(--accent-color);
+        }
+
+        .sidebar-item i {
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-right: var(--sidebar-width);
+            margin-top: var(--header-height);
+            padding: 20px;
+            min-height: calc(100vh - var(--header-height));
+            transition: all 0.3s;
+            background-color: transparent;
+        }
+
+        /* Cards */
+        .card {
+            /* ✨ توحيد التصميم: استخدام نفس خلفية البطاقات من شاشة تسجيل الدخول */
+            background: #1c2a1d;
+            border: 1px solid var(--accent-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ✨ توحيد التصميم: تطبيق تأثير الحدود المتوهجة بشكل دائم مثل شاشة الدخول */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            z-index: -1;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color), var(--primary-color));
+            background-size: 400% 400%;
+            animation: glowingBorder 3s ease infinite;
+            border-radius: 14px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+
+        .card-header {
+            /* ✨ توحيد التصميم: استخدام نفس تصميم رأس صندوق تسجيل الدخول */
+            background: linear-gradient(to right, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-bottom: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+            padding: 15px 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-footer {
+            background-color: rgba(0,0,0,0.2);
+            border-top: 1px solid var(--secondary-color);
+            border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
+        }
+
+        /* Buttons */
+        .btn {
+            border-radius: calc(var(--border-radius) - 4px); /* Slightly smaller radius for buttons */
+            padding: 8px 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        /* ✨ توحيد التصميم: استخدام تدرجات لونية للأزرار */
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            box-shadow: 0 4px 8px rgba(30, 70, 32, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px); /* تعديل بسيط للحركة */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 0 15px var(--accent-color); /* ✨ الحفاظ على التوهج */
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            border: 2px solid #5a6268; /* ✨ إضافة حد متناسق */
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            box-shadow: 0 0 12px #999;
+            border-color: #4e555b;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            border: 2px solid #4a844a; /* ✨ إضافة حد متناسق */
+        }
+        .btn-success:hover {
+            background-color: #4a844a;
+            box-shadow: 0 0 12px var(--success-color);
+            border-color: #3e6e3e;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            border: 2px solid #d89633; /* ✨ إضافة حد متناسق */
+        }
+        .btn-warning:hover {
+            background-color: #d89633;
+            box-shadow: 0 0 12px var(--warning-color);
+            border-color: #b57d2b;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            border: 2px solid #c9302c; /* ✨ إضافة حد متناسق */
+        }
+        .btn-danger:hover {
+            background-color: #c9302c;
+            box-shadow: 0 0 12px var(--danger-color);
+            border-color: #a52825;
+        }
+
+        .btn-info {
+            background-color: #8c806a; /* Brownish Khaki */
+            border: 1px solid var(--accent-color);
+            color: var(--text-color);
+        }
+
+        .btn-info:hover {
+            background-color: var(--accent-color);
+            color: #000;
+            box-shadow: 0 0 12px var(--accent-color); /* ✨ إضافة توهج */
+        }
+
+        /* ✨ تخصيص أزرار المخطط التفصيلي (Outline) لتتناسق مع التصميم */
+        .btn-outline-success {
+            color: var(--success-color);
+            border-color: var(--success-color);
+            border-width: 2px;
+        }
+        .btn-outline-success:hover {
+            color: #fff;
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            box-shadow: 0 0 12px var(--success-color);
+        }
+
+        .btn-outline-danger {
+            color: var(--danger-color);
+            border-color: var(--danger-color);
+            border-width: 2px;
+        }
+        .btn-outline-danger:hover {
+            color: #fff;
+            background-color: var(--danger-color);
+            border-color: var(--danger-color);
+            box-shadow: 0 0 12px var(--danger-color);
+        }
+
+        /* ✨ [NEW] Styles for Image Upload and Preview */
+        .image-preview-container {
+            position: relative;
+        }
+        .image-preview {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--secondary-color);
+            margin-top: 10px;
+            object-fit: cover;
+        }
+        .remove-image-btn {
+            position: absolute;
+            top: 15px;
+            right: 5px;
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .view-vehicle-image {
+            max-height: 300px;
+            max-width: 100%;
+            border-radius: var(--border-radius);
+            border: 3px solid var(--secondary-color);
+            padding: 5px;
+            background-color: var(--dark-color);
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .view-vehicle-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--accent-color);
+        }
+        /* ✨ [NEW] Improved Action Buttons in Tables */
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+            flex-wrap: nowrap; /* ✨ تعديل: منع التفاف الأزرار لضمان بقائها في صف واحد */
+            align-items: center;
+        }
+
+        /* ✨ [UPDATED] Modern Table Styles */
+        .table {
+            width: 100%;
+            border-collapse: separate; /* Required for border-radius on rows */
+            border-spacing: 0;
+        }
+
+        .table thead th {
+            background: transparent;
+            border-bottom: 2px solid var(--accent-color); /* ✨ تحسين: استخدام لون أوضح للحد السفلي */
+            color: var(--text-color); /* ✨ تحسين: استخدام لون النص الأساسي لزيادة الوضوح */
+            font-weight: 600;
+            padding: 1rem 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: right;
+            border-top: none;
+            opacity: 0.9; /* ✨ تحسين: تخفيف بسيط للون لتمييزه عن بيانات الجدول */
+        }
+
+        .table tbody tr {
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        .table tbody tr:last-child {
+            border-bottom: 0;
+        }
+
+        .table tbody tr:nth-child(even) {
+            background-color: rgba(0,0,0,0.1);
+        }
+
+        .table tbody tr:hover {
+            background-color: rgba(168, 157, 132, 0.25) !important;
+            transform: scale(1.01);
+        }
+
+        .table th, .table td {
+            white-space: nowrap;
+            vertical-align: middle;
+            padding: 0.85rem 0.75rem;
+            border: none; /* Reset any default borders */
+        }
+
+        /* ✨ [NEW] Add vertical lines between columns */
+        .table th:not(:first-child),
+        .table td:not(:first-child) {
+            border-left: 1px solid var(--secondary-color);
+        }
+
+        .table-scroll-container {
+            max-height: 70vh; /* تحديد ارتفاع أقصى للجدول */
+            overflow-y: auto; /* إضافة شريط تمرير عامودي عند الحاجة */
+        }
+
+        /* Forms */
+        .form-control, .form-select {
+            background-color: rgba(0,0,0,0.2);
+            border-radius: calc(var(--border-radius) - 4px);
+            border: 1px solid var(--secondary-color);
+            padding: 10px 15px;
+        color: #ffffff; /* تم تغيير لون النص المُدخل إلى الأبيض */
+        }
+
+        .form-control::placeholder {
+        color: #bbb; /* تم تفتيح لون النص المؤقت */
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--warning-color);
+            box-shadow: 0 0 0 0.25rem rgba(240, 173, 78, 0.25);
+        }
+
+        /* ✨ إصلاح لون خيارات القائمة المنسدلة في الوضع الداكن */
+        body:not(.light-mode) .form-select option {
+            background: var(--primary-color);
+            color: var(--text-color);
+        }
+
+        /* Search Box */
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px; /* Kept for pill shape */
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background-color: rgba(90, 156, 90, 0.2);
+            color: var(--success-color);
+        }
+
+        .status-maintenance {
+            background-color: rgba(240, 173, 78, 0.2);
+            color: var(--warning-color);
+        }
+
+        .status-inactive {
+            background-color: rgba(217, 83, 79, 0.2);
+            color: var(--danger-color);
+        }
+
+        /* Vehicle Card */
+        .vehicle-card {
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .vehicle-card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .vehicle-card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vehicle-card-body {
+            padding: 20px;
+        }
+
+        /* Dashboard Stats */
+        .stats-card {
+            position: relative; /* ✨ لجعل الأيقونة تتمركز بشكل صحيح */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            color: white;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.25), 0 4px 12px rgba(0, 0, 0, 0.1); /* ✨ إضافة عمق */
+            border: 1px solid rgba(255, 255, 255, 0.1); /* ✨ إضافة حد خفيف */
+            transition: all 0.3s;
+        }
+
+        /* ✨ تصميم أيقونة البطاقة */
+        .stats-card-icon {
+            font-size: 3.5rem;
+            opacity: 0.15;
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* ✨ حركة مرنة */
+            z-index: 0;
+        }
+
+        /* ✨ إضافة تفاعلية للبطاقات القابلة للضغط */
+        .stats-card[data-page] {
+            cursor: pointer;
+        }
+        .stats-card:hover {
+            transform: translateY(-8px); /* تعديل بسيط لزيادة التأثير */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); /* تعديل بسيط لزيادة التأثير */
+        }
+
+        /* Dropdown Customization */
+        .header-actions .dropdown-toggle::after {
+            display: none; /* Hide the default bootstrap caret */
+        }
+
+        .dropdown-menu {
+            background-color: var(--bg-overlay-color);
+            border: 1px solid var(--accent-color);
+            border-radius: calc(var(--border-radius) - 4px);
+            padding: 8px 0;
+            margin-top: 10px !important; /* Add some space from the button */
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .dropdown-item {
+            color: var(--text-color);
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: right;
+        }
+
+        .dropdown-item:hover, .dropdown-item:focus {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+        }
+
+        .dropdown-divider {
+            border-top-color: var(--secondary-color);
+        }
+
+        /* ✨ حركة الأيقونة عند مرور الماوس */
+        .stats-card:hover .stats-card-icon {
+            transform: translateY(-50%) rotate(10deg) scale(1.2);
+            opacity: 0.3;
+        }
+
+        /* ✨ [NEW] Subtle pattern for stats cards */
+        .stats-card { /* ✨ توحيد التصميم: إضافة نفس النقش من شاشة الدخول */
+            background-blend-mode: overlay;
+            background-image: linear-gradient(135deg, var(--primary-color), var(--secondary-color)), url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* ✨ تطبيق حركة الظهور المتتالية على أعمدة البطاقات */
+        #dashboard-page > .row:first-of-type > [class*="col-"] {
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        #dashboard-page > .row:first-of-type > [class*="col-"]:nth-child(1) { animation-delay: 0.05s; }
+        #dashboard-page > .row:first-of-type > [class*="col-"]:nth-child(2) { animation-delay: 0.1s; }
+        #dashboard-page > .row:first-of-type > [class*="col-"]:nth-child(3) { animation-delay: 0.15s; }
+        #dashboard-page > .row:first-of-type > [class*="col-"]:nth-child(4) { animation-delay: 0.2s; }
+        #dashboard-page > .row:first-of-type > [class*="col-"]:nthchild(5) { animation-delay: 0.25s; }
+        #dashboard-page > .row:first-of-type > [class*="col-"]:nth-child(6) { animation-delay: 0.3s; }
+        #dashboard-page > .row:first-of-type > [class*="col-"]:nth-child(7) { animation-delay: 0.35s; }
+        #dashboard-page > .row:first-of-type > [class*="col-"]:nth-child(8) { animation-delay: 0.4s; }
+        
+        .stats-card.total {
+            background: linear-gradient(135deg, #4a573e, #6b7a5c); /* Olive */
+        }
+
+        .stats-card.active {
+            background: linear-gradient(135deg, #556b2f, #6b8e23); /* Dark Olive */
+        }
+
+        .stats-card.maintenance {
+            background: linear-gradient(135deg, #b18f3a, #c8a756); /* Muted Gold/Khaki */
+        }
+
+        .stats-card.maintenance-cost {
+            background: linear-gradient(135deg, #8a6d2b, #a0823f); /* Darker Gold/Khaki */
+        }
+
+        .stats-card.dispatch {
+            background: linear-gradient(135deg, #546e7a, #78909c); /* Blue Grey */
+        }
+
+        .stats-card.maqtura {
+            background: linear-gradient(135deg, #757575, #9e9e9e); /* Grey */
+        }
+
+        .stats-card.inactive {
+            background: linear-gradient(135deg, #8c4341, #a95c59); /* Muted Red/Brown */
+        }
+
+        .stats-card.costs {
+            background: linear-gradient(135deg, #6d4c41, #8d6e63); /* Muted Brown */
+        }
+
+        .stats-card.fuel {
+            background: linear-gradient(135deg, #384638, #4c5c4c); /* Dark Oily Green */
+        }
+
+        .stats-card.drivers {
+            background: linear-gradient(135deg, #4e73df, #224abe); /* Muted Blue */
+        }
+
+        .stats-card.notes {
+            background: linear-gradient(135deg, #1cc88a, #13855c); /* Muted Teal */
+        }
+
+        .stats-card h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .stats-card p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        /* Modal */
+        .modal-content {
+            /* ✨ توحيد التصميم: استخدام نفس خلفية البطاقات */
+            background-color: #1c2a1d;
+            border: 1px solid var(--accent-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-header {
+            background: linear-gradient(to right, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-bottom: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        /* ✨ توحيد التصميم: إضافة تأثير الحدود المتوهجة للنوافذ المنبثقة */
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            z-index: -1;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color), var(--primary-color));
+            background-size: 400% 400%;
+            animation: glowingBorder 3s ease infinite;
+            border-radius: 14px; /* Slightly larger than modal's radius */
+        }
+
+        /* ✨ توحيد التصميم: تحسين مظهر علامات التبويب في النوافذ المنبثقة */
+        .modal .nav-tabs {
+            border-bottom-color: var(--accent-color);
+        }
+        .modal .nav-link {
+            color: var(--text-color);
+            opacity: 0.7;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .modal .nav-link:hover, .modal .nav-link.active {
+            border-bottom-color: var(--accent-color);
+            color: var(--accent-color);
+            opacity: 1;
+        }
+
+        .modal-footer {
+            background: transparent;
+            border-top: 1px solid var(--secondary-color);
+        }
+
+        /* ✨ تحسينات على نافذة عرض تفاصيل المركبة */
+        #viewVehicleModal .modal-body .text-muted {
+            color: var(--text-color) !important;
+            opacity: 0.85; /* تفتيح طفيف لتمييزه عن النص العادي */
+        }
+
+        /* ✨ [NEW] Styles for improved vehicle view modal */
+        .view-modal-main-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .detail-group {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--secondary-color);
+            border-radius: calc(var(--border-radius) - 4px);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-group-title {
+            color: var(--accent-color);
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .detail-notes {
+            background-color: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: calc(var(--border-radius) - 6px);
+            white-space: pre-wrap; /* Preserve line breaks */
+            font-family: inherit;
+            font-size: 0.95rem;
+            min-height: 60px;
+        }
+
+        /* ✨ توحيد التصميم: إضافة تذييل للبطاقة لوضع عناصر التحكم في الصفحات بشكل منظم */
+        .pagination .page-link {
+            background-color: rgba(0,0,0,0.2);
+            border-color: var(--secondary-color);
+        }
+        body.light-mode .detail-group {
+            background-color: #f8f9fa;
+            border-color: #dee2e6;
+        }
+        body.light-mode .view-vehicle-image {
+            border-color: #ccc;
+            background-color: #fff;
+        }
+
+
+        body.light-mode .detail-group-title {
+            border-bottom-color: #dee2e6;
+        }
+
+        body.light-mode .detail-notes {
+            background-color: #e9ecef;
+        }
+
+        /* ✨ [NEW] Recent Activity List */
+        #recent-activity-list .list-group-item {
+            background-color: transparent;
+            border-bottom: 1px solid var(--secondary-color);
+            color: var(--text-color);
+            padding: 0.8rem 1rem;
+        }
+        #recent-activity-list .list-group-item:last-child {
+            border-bottom: none;
+        }
+        body.light-mode #recent-activity-list .list-group-item {
+            border-bottom-color: #e9ecef;
+        }
+
+        /* Lock Screen */
+        .lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            display: none;
+        }
+
+        .lock-card {
+            background: var(--bg-overlay-color);
+            border: 1px solid var(--accent-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .lock-card h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .pin-input {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .pin-input input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;            
+            border-radius: calc(var(--border-radius) - 4px);
+            border: 1px solid #ddd;
+        }
+
+        /* Loading Spinner */
+        .spinner-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            display: none;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(0, 0, 0, 0.1);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ✨ [UPDATED] More Advanced Professional Welcome Toast */
+        .welcome-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translate(-50%, -150%);
+            min-width: 380px;
+            max-width: 500px;
+            background: linear-gradient(135deg, var(--primary-color), #3a4531);            
+            color: var(--text-color);            
+            border-radius: var(--border-radius);
+            padding: 20px;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 1px solid var(--accent-color);
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.5s ease;
+            opacity: 0;
+            visibility: hidden;
+            overflow: hidden;
+        }
+
+        .welcome-toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .welcome-toast.show .welcome-toast-icon i {
+            animation: popIn 0.5s 0.2s ease-out forwards;
+        }
+
+        .welcome-toast-icon {
+            font-size: 2.8rem;
+            margin-left: 20px;
+            color: var(--success-color);
+            transform: scale(0);
+        }
+
+        .welcome-toast-content h5 {
+            margin: 0 0 5px 0;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-toast-content p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        .welcome-toast .btn-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .welcome-toast-progress {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            height: 4px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .welcome-toast.show .welcome-toast-progress {
+            animation: depleteProgress 5s linear forwards;
+        }
+
+        /* ✨ [NEW] Splash Screen */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--bg-overlay-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5000;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+            opacity: 1;
+            visibility: visible;
+        }
+        #splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .splash-content { text-align: center; color: var(--text-color); }
+        .splash-icon { font-size: 5rem; color: var(--accent-color); animation: pulse 2s infinite; }
+        .splash-title { font-size: 2rem; margin-top: 20px; margin-bottom: 30px; opacity: 0; animation: fadeInText 1s ease-in-out 0.5s forwards; }
+        .splash-spinner { width: 40px; height: 40px; border: 4px solid rgba(255, 255, 255, 0.2); border-top-color: var(--accent-color); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto; }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Field Mode */
+        .field-mode .sidebar {
+            width: 60px;
+        }
+
+        .field-mode .sidebar-item span {
+            display: none;
+        }
+
+        .field-mode .main-content {
+            margin-right: 60px;
+        }
+
+        /* Keyboard Shortcuts Help */
+        .shortcuts-help {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;            
+            background: white;            
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            max-width: 300px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .shortcuts-help h5 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .shortcut-key {
+            background: #f0f0f0;            
+            padding: 2px 8px;            
+            border-radius: calc(var(--border-radius) - 8px);
+            font-family: monospace;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 50%;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            transform: translateX(50%);
+        }
+
+        .timeline-content {
+            background: white;
+            border-radius: calc(var(--border-radius) - 4px);
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+        }
+
+        /* Progress Bars */
+        .progress {
+            height: 10px;            
+            border-radius: calc(var(--border-radius) - 7px);
+            background-color: #e9ecef;
+        }
+
+        .progress-bar {
+            border-radius: calc(var(--border-radius) - 7px);
+        }
+
+        /* Light Mode */
+        body.light-mode {
+            --primary-color: #556b2f; /* Dark Olive Green */
+            --secondary-color: #e9e4d9; /* Light Khaki for borders */
+            --accent-color: #8b4513; /* Saddle Brown */
+            --text-color: #333333; /* Dark Gray */
+            --bg-overlay-color: #f5f5dc; /* Beige */
+
+            background-image: none;
+            background-color: #e9e4d9; /* Light Khaki background for light mode */
+            color: var(--text-color);
+        }
+
+        body.light-mode .header,
+        body.light-mode .sidebar {
+            /* ✨ تحسين: استخدام لون أساسي أفتح قليلاً في الوضع الفاتح */
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom-color: var(--secondary-color);
+            border-left-color: var(--secondary-color);
+            color: var(--text-color);
+            backdrop-filter: blur(5px);
+        }
+
+        body.light-mode .header-brand {
+            color: var(--primary-color);
+        }
+
+        body.light-mode .header-btn {
+            color: var(--primary-color);
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-mode .header-btn:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .sidebar-item:hover, 
+        body.light-mode .sidebar-item.active {
+            background: #e9ecef;
+            border-right-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Accordion Customization */
+        .accordion-item {
+            background-color: rgba(0,0,0,0.1);
+            border: 1px solid var(--secondary-color);
+            margin-bottom: -1px; /* To collapse borders */
+        }
+        .accordion-item:first-of-type {
+            border-top-left-radius: .25rem;
+            border-top-right-radius: .25rem;
+        }
+        .accordion-item:last-of-type {
+            border-bottom-left-radius: .25rem;
+            border-bottom-right-radius: .25rem;
+        }
+        .accordion-button {
+            background-color: rgba(0,0,0,0.2);
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            box-shadow: inset 0 -1px 0 var(--accent-color);
+        }
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.25rem rgba(168, 157, 132, 0.25);
+            border-color: var(--accent-color);
+        }
+        .accordion-button::after {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        body.light-mode .card {
+            background-color: #ffffff;
+            border-color: var(--secondary-color);
+        }
+
+        body.light-mode .card-header {
+            color: var(--primary-color);
+            border-bottom-color: var(--secondary-color);
+        }
+
+        body.light-mode .table thead th {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        body.light-mode .table tbody tr {
+            border-bottom-color: #e0e0e0;
+        }
+
+        body.light-mode .table tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        body.light-mode .table tbody tr:hover {
+            background-color: #e9ecef !important;
+        }
+
+        body.light-mode .table th:not(:first-child),
+        body.light-mode .table td:not(:first-child) {
+            border-left-color: #e0e0e0;
+        }
+
+        /* ✨ [NEW] Dashboard Grid Layout for better organization */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .dashboard-main {
+            grid-column: span 12;
+        }
+
+        .dashboard-sidebar {
+            grid-column: span 12;
+        }
+
+        @media (min-width: 992px) {
+            .dashboard-main {
+                grid-column: span 8;
+            }
+            .dashboard-sidebar {
+                grid-column: span 4;
+            }
+        }
+
+        /* ✨ [NEW] Key Performance Indicator (KPI) / Alert Card */
+        .kpi-card {
+            border-left: 5px solid var(--warning-color);
+        }
+        .kpi-card .card-header {
+            color: var(--warning-color);
+        }
+        .kpi-card .table {
+            margin-bottom: 0;
+        }
+        .kpi-card .table td {
+            padding: 0.5rem 0.25rem;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+        .kpi-card .table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ✨ [NEW] Improved Activity Feed Styling */
+        .activity-feed .card-body {
+            padding: 0;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .activity-feed .activity-item {
+            display: flex;
+            padding: 1rem;
+            border-bottom: 1px solid var(--secondary-color);
+            transition: background-color 0.2s;
+        }
+        .activity-feed .activity-item:last-child {
+            border-bottom: none;
+        }
+        .activity-feed .activity-item:hover {
+            background-color: rgba(255,255,255,0.05);
+        }
+        .activity-feed .activity-icon {
+            font-size: 1.5rem;
+            margin-left: 1rem;
+            width: 30px;
+            text-align: center;
+        }
+        .activity-feed .activity-details strong {
+            display: block;
+            color: var(--text-color);
+        }
+        .activity-feed .activity-details small {
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+        .activity-feed .activity-time {
+            margin-right: auto;
+            font-size: 0.8rem;
+            color: var(--text-color);
+            opacity: 0.6;
+            white-space: nowrap;
+        }
+
+        /* ✨ [NEW] Styles for Theme Selection Cards */
+        .theme-card {
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            background-color: rgba(0,0,0,0.2);
+        }
+
+        .theme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-color: var(--accent-color);
+        }
+
+        .theme-card.active {
+            border-color: var(--success-color);
+            box-shadow: 0 0 15px var(--success-color);
+            background-color: rgba(90, 156, 90, 0.2);
+        }
+
+        .theme-card h6 {
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .theme-palette {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .theme-palette-color {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%; /* Kept for circular shape */
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        body.light-mode .form-control, 
+        body.light-mode .form-select {
+            background-color: #ffffff;
+            border-color: #ced4da;
+            color: var(--text-color);
+        }
+
+        body.light-mode .form-control::placeholder {
+            color: #6c757d;
+        }
+
+        body.light-mode .modal-content {
+            background-color: #ffffff;
+            border-color: var(--secondary-color);
+        }
+
+        body.light-mode .dropdown-menu {
+            background-color: #ffffff;
+            border-color: var(--secondary-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        body.light-mode .dropdown-item {
+            color: var(--text-color);
+        }
+
+        body.light-mode .dropdown-item:hover, body.light-mode .dropdown-item:focus {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        body.light-mode .dropdown-divider { border-top-color: #e0e0e0; }
+        body.light-mode .header-divider { background-color: var(--secondary-color); }
+
+        body.light-mode .accordion-item {
+            background-color: #fff;
+            border-color: #dee2e6;
+        }
+        body.light-mode .accordion-button {
+            background-color: #f8f9fa;
+            color: var(--text-color);
+        }
+        body.light-mode .accordion-button:not(.collapsed) {
+            background-color: #e7f1ff;
+            color: var(--primary-color);
+        }
+        body.light-mode .accordion-button::after {
+            filter: none;
+        }
+
+        body.light-mode #login-overlay {
+            /* ✨ تحسين: استخدام تدرج لوني أكثر نعومة للوضع الفاتح */
+            background: linear-gradient(to top, rgba(245, 245, 220, 0.9), rgba(233, 228, 217, 0.95));
+        }
+
+        body.light-mode .login-card .input-group-text {
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            border-left: 0;
+        }
+
+        body.light-mode .login-card .form-control::placeholder {
+            color: #6c757d;
+        }
+
+        body.light-mode .login-card #toggle-password {
+            color: var(--text-color);
+        }
+        
+        body.light-mode .form-floating > .form-control {
+            background-color: #fff;
+            border-color: #ced4da;
+        }
+        body.light-mode .form-floating > label {
+            color: #6c757d;
+        }
+
+        body.light-mode .btn-close-white {
+            filter: invert(1) grayscale(100%) brightness(0%);
+        }
+
+        /* Login Screen Styles */
+        #login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* ✨ تحسين: إضافة تدرج لوني خفيف للخلفية */
+            background-color: #1e260f; /* ✨ تم إلغاء الشفافية */
+            display: none; /* ✨ تم التعديل: إخفاء شاشة الدخول افتراضيًا لمنع الوميض */
+            align-items: center;
+            justify-content: center;
+            perspective: 1500px; /* ✨ إضافة: تفعيل المنظور الثلاثي الأبعاد للتأثير */
+            z-index: 4000;
+        }
+
+        /* ✨ إضافة: تأثيرات خلفية متحركة لشاشة تسجيل الدخول */
+        #login-overlay .login-bg-effects {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(168, 157, 84, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 157, 84, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;            transition: transform 0.3s ease-out; /* ✨ إضافة: حركة ناعمة عند عودة الفأرة */
+            animation: bg-pan 120s linear infinite;
+            z-index: 1;
+        }
+        @keyframes bg-pan { from { background-position: 0 0; } to { background-position: 1200px 600px; } }
+
+        /* ✨ إضافة: تأثيرات خاصة عند حظر الدخول */
+        #login-overlay.intruder-alert .login-bg-effects {
+            background-image: 
+                linear-gradient(rgba(217, 83, 79, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(217, 83, 79, 0.2) 1px, transparent 1px);
+            animation: bg-pan 10s linear infinite, pulse-red 2s infinite;
+        }
+        @keyframes pulse-red { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+        /* ✨ تم استبدال أنماط تسجيل الدخول القديمة بالأنماط الجديدة */
+        #login-overlay .login-box {
+            background: #1c2a1d; /* ✨ توحيد التصميم: استخدام نفس لون البطاقات */
+            border-radius: 15px;
+            /* ✨ تحسين: إضافة ظلال متعددة وعميقة وتوهج داخلي */
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6), inset 0 0 10px rgba(212, 175, 55, 0.2);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            border: 1px solid var(--accent-color);            /* ✨ تعديل: جعل الحركة أكثر نعومة عند العودة */
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease; /* ✨ تعديل: جعل الحركة أكثر نعومة عند العودة */
+            transform: rotateX(var(--tilt-x, 0)) rotateY(var(--tilt-y, 0)); /* ✨ إضافة: تطبيق الميلان بناءً على حركة الفأرة */
+            animation: fadeInLoginCard 1s ease;
+            z-index: 2; /* ✨ تعديل: ليكون فوق تأثيرات الخلفية */
+            position: relative;
+        }
+
+        #login-overlay .login-box::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            z-index: -1;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color), var(--primary-color));
+            background-size: 400% 400%;
+            animation: glowingBorder 3s ease infinite;
+            border-radius: 16px;
+        }
+
+        #login-overlay .login-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ✨ إضافة: تأثير اهتزاز عند الخطأ في تسجيل الدخول */
+        @keyframes shake-error-anim {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-6px); }
+            20%, 40%, 60%, 80% { transform: translateX(6px); }
+        }
+        #login-overlay .login-box.shake-error {
+            animation: shake-error-anim 0.6s ease-in-out;
+            border-color: var(--danger-color);
+        }
+        /* ✨ إضافة: جعل الحدود تتوهج باللون الأحمر عند الخطأ */
+        #login-overlay .login-box.shake-error::before {
+            background: linear-gradient(45deg, var(--danger-color), #ff6b6b, var(--danger-color));
+            animation-name: glowingBorder;
+            animation-duration: 1s;
+            animation-timing-function: ease;
+            animation-iteration-count: infinite;
+        }
+
+        #login-overlay .login-box .card-header {
+            background: linear-gradient(to right, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        /* ✨ إضافة: تصميم الشعار المعدني الاحترافي */
+        #login-overlay .login-logo-emblem {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 70% 30%, #3a5a40, var(--dark-color)); /* تأثير معدني مصقول */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 4px solid;
+            border-image-source: linear-gradient(145deg, rgba(255,255,255,0.5), rgba(255,255,255,0.1));
+            border-image-slice: 1;
+            box-shadow: 
+                inset 0 3px 8px rgba(0,0,0,0.6), /* ظل داخلي للعمق */
+                0 5px 15px rgba(0,0,0,0.5); /* ظل خارجي */
+            transition: all 0.4s ease;
+        }
+
+        #login-overlay .login-box:hover .login-logo-emblem {
+            transform: scale(1.05);
+            box-shadow: 
+                inset 0 3px 8px rgba(0,0,0,0.6),
+                0 8px 25px rgba(0,0,0,0.6),
+                0 0 20px var(--glow-color);
+        }
+
+        #login-overlay .login-box:hover .login-header-logo-img {
+            transform: scale(1.05);
+        }
+
+        /* ✨ إضافة: تصميم صورة الشعار داخل الإطار المعدني */
+        #login-overlay .login-header-logo-img {
+            width: 85%; /* جعل الصورة أصغر قليلاً من الإطار */
+            height: 85%;
+            object-fit: contain; /* ضمان ظهور الصورة كاملة بدون تشويه */
+            filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.7)); /* إضافة ظل خفيف للصورة */
+            transition: transform 0.4s ease;
+        }
+
+        /* ✨ إضافة: حالة الإنذار للشعار الجديد */
+        #login-overlay.intruder-alert .login-logo-emblem {
+            background: radial-gradient(circle at 70% 30%, #a13a3a, #5e1e1e);
+            border-image-source: linear-gradient(145deg, #ff8a8a, #ff4d4d);
+            animation: pulse-red 1.5s infinite;
+        }
+
+        #login-overlay.intruder-alert .login-header-logo-img {
+            filter: drop-shadow(0 0 10px var(--danger-color));
+        }
+
+        /* ✨ إضافة: حاوية جديدة للدرع والنجوم */
+        #login-overlay .login-header-icon-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem; /* ✨ تحسين: تطبيق تأثير البارالاكس على الأيقونة والنجوم */
+            transition: transform 0.3s ease-out;
+            transform: translateZ(20px); /* ✨ تعديل: تقليل العمق ليتناسب مع الشعار الجديد */
+        }
+
+        #login-overlay .login-box .card-header h2 { font-size: 24px; margin-bottom: 10px; }
+        #login-overlay .login-box .card-header p { opacity: 0.9; }
+        #login-overlay .login-box .card-body { padding: 30px; }
+        
+        /* ✨ [NEW] Styles for modern input groups in login form */
+        #login-overlay .input-group .form-control {
+            background-color: rgba(0,0,0,0.2);
+            color: var(--text-color);
+            border: 1px solid var(--secondary-color);
+            border-left: none;
+            padding: 1.2rem 1rem; /* Taller inputs */
+        }
+        #login-overlay .input-group .form-control:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+            background-color: rgba(0,0,0,0.3);
+        }
+        #login-overlay .input-group .input-group-text {
+            background-color: rgba(0,0,0,0.3);
+            border: 1px solid var(--secondary-color);
+            border-right: none;
+            color: var(--accent-color);
+            padding: 0 1rem;
+        }
+        #login-overlay .form-floating > label {
+            color: rgba(255,255,255,0.6);
+        }
+        #login-overlay .form-floating > .form-control:focus ~ label,
+        #login-overlay .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            color: var(--accent-color);
+        }
+        #login-overlay .input-group .btn-outline-secondary {
+            border-color: var(--secondary-color);
+            color: rgba(255,255,255,0.6);
+        }
+        #login-overlay .input-group .btn-outline-secondary:hover {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        #login-overlay .btn-login {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(to right, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(30, 70, 32, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ✨ إضافة: تأثير لمعان (Shine) عند مرور الفأرة على زر الدخول */
+        #login-overlay .btn-login::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 20px;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: rotate(25deg);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        #login-overlay .btn-login:hover {
+            /* ✨ تحسين: إضافة تأثير توهج عند مرور الفأرة */
+            box-shadow: 0 6px 12px rgba(30, 70, 32, 0.4), 0 0 20px var(--glow-color);
+            transform: translateY(-2px);
+        }
+        #login-overlay .btn-login:hover::after {
+            left: 130%;
+            opacity: 1;
+            transition: left 0.7s ease-in-out, opacity 0.5s;
+        }
+
+        #login-overlay .btn-login:active { transform: translateY(1px); }
+
+        #login-overlay .btn-login i {
+            margin-right: 10px;
+            margin-left: 0;
+            transition: transform 0.3s;
+        }
+
+        #login-overlay .btn-login:hover i { transform: translateX(-5px); }
+
+        #login-overlay .security-notice {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: rgba(168, 157, 84, 0.1);
+            border-right: 4px solid var(--accent-color);
+            border-left: none;
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.8;
+            text-align: center;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+
+        #login-overlay .security-notice strong { color: var(--accent-color); }
+
+        #login-overlay .camo-pattern {
+            height: 12px;
+            background: linear-gradient(90deg, 
+                var(--primary-color) 0%, 
+                var(--secondary-color) 20%, 
+                var(--dark-color) 40%, 
+                #163a18 60%, 
+                var(--secondary-color) 80%, 
+                var(--primary-color) 100%);
+            border-bottom: 1px solid var(--dark-color);
+        }
+
+        @keyframes glowingBorder {
+            0% { background-position: 0% 50%; opacity: 0.7; }
+            50% { background-position: 100% 50%; opacity: 1; }
+            100% { background-position: 0% 50%; opacity: 0.7; }
+        }
+
+        /* ✨ [NEW] Styles for login progress bar */
+        #login-overlay .login-progress-bar {
+            height: 4px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        #login-overlay .login-progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            border-radius: 3px;
+            width: 0%;
+            animation: loginProgressAnimation 6s infinite ease-in-out;
+        }
+
+        @keyframes loginProgressAnimation {
+            0% { width: 0%; }
+            50% { width: 100%; }
+            100% { width: 0%; }
+        }
+
+        /* ✨ [NEW] Styles for glowing stars on login screen */
+        #login-overlay .login-star {
+            color: #ffd700; /* Gold color */
+            opacity: 0;
+            margin: 0 20px; /* ✨ إضافة: زيادة المسافة حول الشعار */
+            animation: star-fade-in 2s ease-out 0.5s forwards;
+        }
+
+        #login-overlay .login-star i {
+            font-size: 1.5rem; /* ✨ تعديل: تصغير حجم النجوم لتتناسب مع الدرع */
+            text-shadow: 
+                0 0 10px #ffd700, 
+                0 0 20px #ffc700, 
+                0 0 30px #ffae00;
+            animation: star-pulse 2.5s infinite ease-in-out;
+        }
+
+        #login-overlay .star-left {
+            animation-delay: 1.2s; /* Delay fade-in for the second star */
+        }
+
+        #login-overlay .star-left i {
+            animation-delay: 0.8s; /* Delay pulse for the second star */
+        }
+
+        @keyframes star-pulse {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px #ffd700, 0 0 20px #ffc700, 0 0 30px #ffae00;
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 
+                    0 0 15px #fff, 0 0 25px #ffd700, 0 0 40px #ffc700, 0 0 60px #ffae00;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes star-fade-in {
+            to {
+                opacity: 0.7;
+            }
+        }
+
+        /* ✨ [NEW] Styles for scrolling info bar at the bottom of the login screen */
+        #login-overlay .login-info-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.5));
+            color: white;
+            padding: 12px 0;
+            overflow: hidden;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.3);
+            border-top: 2px solid var(--accent-color);
+            z-index: 100;
+        }
+
+        #login-overlay .login-info-content {
+            display: flex;
+            animation: scroll-right 40s linear infinite;
+            white-space: nowrap;
+        }
+
+        #login-overlay .info-item {
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+
+        #login-overlay .info-item i {
+            margin-left: 12px;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            text-shadow: 0 0 8px var(--glow-color);
+        }
+
+        @keyframes scroll-right { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+
+        /* Role-based visibility */
+        body.role-viewer .action-add, body.role-viewer .action-edit, body.role-viewer .action-delete, body.role-viewer .page-settings { display: none !important; }
+        body.role-editor .action-delete, body.role-editor .page-settings { display: none !important; }
+
+        /* ✨ صلاحيات مدير الوقود: يمكنه إدارة صفحة الوقود فقط */
+        body.role-fuel_manager .sidebar-item:not([data-page="fuel"]):not([data-page="dashboard"]) { display: none !important; }
+        body.role-fuel_manager .page:not(#fuel-page) .action-add,
+        body.role-fuel_manager .page:not(#fuel-page) .action-delete,
+        body.role-fuel_manager .action-edit, 
+        body.role-fuel_manager .page-settings { display: none !important; }
+
+
+        /* ✨ [NEW] Styles for User Status Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--danger-color);
+            transition: .4s;
+            border-radius: 26px;
+        }
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .toggle-slider {
+            background-color: var(--success-color);
+        }
+        input:focus + .toggle-slider {
+            box-shadow: 0 0 1px var(--success-color);
+        }
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        input:disabled + .toggle-slider {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
+
+            .login-box { margin: 20px; }
+        }
+
+        @media (max-width: 767px) {
+            /* إخفاء بعض الأزرار في الشريط العلوي على الشاشات الصغيرة (Phones) */
+            .header-actions #import-btn,
+            .header-actions #export-btn,
+            .header-actions #audit-btn,
+            .header-actions #shortcuts-help-btn {
+                display: none;
+            }
+
+            /*
+            /* السماح للنصوص في الجداول بالالتفاف لتجنب التمرير الأفقي المزعج */
+            /*.table th, .table td {*/
+            /*    white-space: normal;*/
+            /*}*/
+
+            /* تحويل الخط الزمني إلى عمود واحد لسهولة القراءة */
+            .timeline::before {
+                right: 20px;
+                transform: translateX(0);
+            }
+            .timeline-item {
+                padding-right: 40px;
+                padding-left: 0;
+            }
+            .timeline-item::before {
+                right: 14px;
+                transform: translateX(0);
+            }
+            .timeline-content {
+                width: 100%;
+            }
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin: 0;
+            }
+        }
+
+        /* ✨ [NEW] Styles for sortable table headers */
+        .sortable-header {
+            cursor: pointer;
+            position: relative;
+            padding-left: 25px !important; /* Make space for the icon */
+            user-select: none; /* Prevent text selection on click */
+        }
+
+        .sortable-header::after {
+            content: '\f5d0'; /* Default sort icon (up-down arrows) from Bootstrap Icons */
+            font-family: "bootstrap-icons";
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.3;
+            transition: opacity 0.2s, color 0.2s;
+        }
+
+        .sortable-header:hover::after { opacity: 0.7; }
+
+        .sortable-header.sort-asc::after {
+            content: '\f128'; /* Arrow up icon */
+            opacity: 1;
+            color: var(--accent-color);
+        }
+
+        .sortable-header.sort-desc::after {
+            content: '\f12d'; /* Arrow down icon */
+            opacity: 1;
+            color: var(--accent-color);
+        }
+
+        /* ✨ [UPDATED] Plango Row Font Colors based on status */
+        .table tbody tr.plango-row-entry td {
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+        .table tbody tr.plango-row-exit td {
+            color: #5bc0de; /* Light blue */
+            font-weight: bold;
+        }
+        .table tbody tr.plango-row-return td {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        .table tbody tr.plango-row-damage td {
+            color: var(--text-color);
+            font-weight: bold;
+        }
+        body.light-mode tr.plango-row-damage td {
+            color: #000000 !important;
+        }
+
+        /* ✨ [NEW] Style for color swatch in settings */
+        .color-swatch {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 10px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        /* Print Styles */
+        @media print {
+            body > *:not(#print-area-temp) {
+                display: none !important;
+            }
+            body {
+                background-image: none !important;
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                margin: 1cm;
+            }
+            #print-area-temp {
+                display: block !important;
+            }
+            .print-header {
+                text-align: center;
+                margin-bottom: 20px;
+                border-bottom: 2px solid #000;
+                padding-bottom: 10px;
+            }
+            .print-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+            .print-table th, .print-table td { border: 1px solid #ccc; padding: 8px; text-align: right; }
+            .print-table th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+        }
+    

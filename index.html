@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>نظام ادارة السيارات العسكرية في فرقة روذ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"/>
+    <!-- Font Awesome icons for login page and features -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- ✨ تحسين: تحميل الخط مسبقًا لتقليل وقت الانتظار وتحسين سرعة العرض. -->
+<link as="font" href="fonts/Unikurd Web.woff2" rel="preload" type="font/woff2"/>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<link href="style.css" rel="stylesheet"/></head>
+<body>
+    <!-- Login Section removed: replaced by built-in login overlay -->
+    <div id="app">
+    <!-- Splash Screen -->
+<div id="splash-screen">
+<div class="splash-content">
+<i aria-hidden="true" class="bi bi-shield-check splash-icon"></i>
+<h1 class="splash-title">نظام ادارة السيارات العسكرية في فرقة روذ</h1>
+<div class="splash-spinner"></div>
+</div>
+</div>
+
+<!-- Header -->
+<div class="header no-print">
+<button class="header-btn d-lg-none me-3" id="sidebar-toggle-btn" title="القائمة">
+<i aria-hidden="true" class="bi bi-list"></i>
+</button>
+<div class="header-brand">
+<i aria-hidden="true" class="bi bi-shield-check"></i> نظام ادارة السيارات العسكرية في فرقة روذ
+</div>
+<div class="header-actions d-flex align-items-center gap-2">
+    <!-- Primary Buttons -->
+    <button class="header-btn" id="search-btn" title="بحث سريع (Alt+F)">
+        <i aria-hidden="true" class="bi bi-search"></i>
+    </button>
+    <button class="header-btn" id="add-btn" title="إضافة (Alt+N)">
+        <i aria-hidden="true" class="bi bi-plus-lg"></i>
+    </button>
+    <button class="header-btn" id="print-btn" title="طباعة (Alt+P)">
+        <i aria-hidden="true" class="bi bi-printer"></i>
+    </button>
+
+    <!-- Divider -->
+    <div class="header-divider"></div>
+
+    <!-- Actions Dropdown -->
+    <div class="dropdown">
+        <button aria-expanded="false" class="header-btn dropdown-toggle" data-bs-toggle="dropdown" id="actions-dropdown" title="إجراءات وأدوات" type="button">
+            <i aria-hidden="true" class="bi bi-tools"></i>
+        </button>
+        <ul aria-labelledby="actions-dropdown" class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+            <li><button class="dropdown-item" id="import-btn"><i aria-hidden="true" class="bi bi-file-earmark-arrow-down me-2"></i> استيراد (Alt+I)</button></li>
+            <li><button class="dropdown-item" id="export-btn"><i aria-hidden="true" class="bi bi-file-earmark-arrow-up me-2"></i> تصدير (Alt+E)</button></li>
+            <li><hr class="dropdown-divider"/></li>
+            <li><button class="dropdown-item" id="dashboard-btn"><i aria-hidden="true" class="bi bi-speedometer2 me-2"></i> لوحة المؤشرات</button></li>
+            <li><button class="dropdown-item" id="audit-btn"><i aria-hidden="true" class="bi bi-journal-text me-2"></i> سجل التدقيق</button></li>
+            <li><button class="dropdown-item" id="field-mode-toggle"><i aria-hidden="true" class="bi bi-grid-3x3-gap-fill me-2"></i> وضع الميدان</button></li>
+            <li><button class="dropdown-item" id="shortcuts-help-btn"><i aria-hidden="true" class="bi bi-keyboard me-2"></i> اختصارات</button></li>
+        </ul>
+    </div>
+
+    <!-- Settings/User Dropdown -->
+    <div class="dropdown">
+        <button aria-expanded="false" class="header-btn dropdown-toggle" data-bs-toggle="dropdown" id="user-dropdown" title="الإعدادات والمستخدم" type="button">
+            <i aria-hidden="true" class="bi bi-person-circle"></i>
+        </button>
+        <ul aria-labelledby="user-dropdown" class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+            <li><button class="dropdown-item" id="settings-btn"><i aria-hidden="true" class="bi bi-gear me-2"></i> الإعدادات</button></li>
+            <li><button class="dropdown-item" id="theme-toggle-btn"><i aria-hidden="true" class="bi bi-sun-fill me-2"></i> تبديل الوضع</button></li>
+            <li><hr class="dropdown-divider"/></li>
+            <li><button class="dropdown-item" id="lock-btn"><i aria-hidden="true" class="bi bi-lock-fill me-2"></i> قفل الشاشة (Alt+L)</button></li>
+            <li><button class="dropdown-item" id="change-own-password-btn"><i aria-hidden="true" class="bi bi-person-fill-lock me-2"></i> تغيير كلمة المرور</button></li>
+            <li><hr class="dropdown-divider"/></li>
+            <li><button class="dropdown-item" id="logout-btn"><i aria-hidden="true" class="bi bi-box-arrow-right me-2"></i> تسجيل الخروج</button></li>
+        </ul>
+    </div>
+</div>
+</div>
+<!-- Sidebar -->
+<div class="sidebar no-print" id="sidebar">
+<div class="sidebar-item active" data-module="vehicles" data-page="dashboard">
+<i aria-hidden="true" class="bi bi-speedometer2"></i>
+<span>لوحة التحكم</span>
+</div>
+<div class="sidebar-item" data-module="vehicles" data-page="vehicles">
+<i aria-hidden="true" class="bi bi-truck"></i>
+<span>المركبات</span>
+</div>
+<div class="sidebar-item" data-module="vehicles" data-page="drivers">
+<i aria-hidden="true" class="bi bi-person-badge"></i>
+<span>السائقون</span>
+</div>
+<div class="sidebar-item" data-module="vehicles" data-page="maqtura">
+<i aria-hidden="true" class="bi bi-building"></i>
+<span>مقتورا</span>
+</div>
+<div class="sidebar-item" data-module="vehicles" data-page="dispatch">
+<i aria-hidden="true" class="bi bi-arrow-left-right"></i>
+<span>التسليم والاستلام</span>
+</div>
+<div class="sidebar-item" data-module="vehicles" data-page="parts-log">
+<i aria-hidden="true" class="bi bi-gear-wide-connected"></i>
+<span>تومارى كةل و ثةل</span>
+</div>
+<div class="sidebar-item" data-module="vehicles" data-page="plango-aliat">
+<i aria-hidden="true" class="bi bi-card-checklist"></i>
+<span>بلانجو ئاليات</span>
+</div>
+<div class="sidebar-item" data-module="vehicles" data-page="plango-parts-tools">
+<i aria-hidden="true" class="bi bi-archive"></i>
+<span>بلانجو كةل و ثةل</span>
+</div>
+<div class="sidebar-item" data-module="vehicles" data-page="attachments">
+<i aria-hidden="true" class="bi bi-paperclip"></i>
+<span>المستندات والمرفقات</span>
+</div>
+<div class="sidebar-item" data-module="vehicles" data-page="sold-vehicles">
+<i aria-hidden="true" class="bi bi-cash-coin"></i>
+<span>المركبات المباعة</span>
+</div>
+<div class="sidebar-item" data-module="vehicles" data-page="notes">
+<i aria-hidden="true" class="bi bi-journal-bookmark"></i>
+<span>تيَبيني</span>
+</div>
+<div class="sidebar-item page-settings" data-page="settings"> <!-- No module, always visible -->
+<i aria-hidden="true" class="bi bi-gear"></i>
+<span>الإعدادات</span>
+</div>
+<div class="sidebar-item page-settings" data-page="users"> <!-- No module, always visible -->
+<i aria-hidden="true" class="bi bi-people-fill"></i>
+<span>إدارة المستخدمين</span>
+</div>
+</div>
+<!-- Main Content -->
+<div class="main-content" id="main-content">
+<!-- Professional Welcome Toast -->
+<div class="welcome-toast" id="welcome-toast">
+<div class="welcome-toast-icon"><i aria-hidden="true" class="bi bi-shield-check"></i></div>
+<div class="welcome-toast-content">
+<h5 id="welcome-toast-title">تم تسجيل الدخول بنجاح!</h5>
+<p id="welcome-toast-message">مرحباً بعودتك.</p>
+</div>
+<button aria-label="Close" class="btn-close btn-close-white" onclick="this.parentElement.classList.remove('show')" type="button"></button>
+</div>
+<div class="page" id="dispatch-page" style="display: none;">
+<h2 class="mb-4">التسليم والاستلام</h2>
+<div class="row mb-4">
+<div class="col-md-6">
+<div class="input-group search-box">
+<input class="form-control" id="search-dispatch" placeholder="بحث بالمركبة أو المالك..." type="text"/>
+<button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+</div>
+</div>
+<div class="col-md-6 text-start">
+<button class="btn btn-primary action-add" data-bs-target="#addDispatchModal" data-bs-toggle="modal">
+<i aria-hidden="true" class="bi bi-plus-circle"></i> إضافة سجل تسليم
+                </button>
+</div>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive table-scroll-container">
+<table class="table table-hover">
+<thead>
+<tr><th>المركبة</th><th>تاريخ التسليم</th><th>من (المالك القديم)</th><th>إلى (المالك الجديد)</th><th>رقم المستند</th><th>الإجراءات</th></tr>
+</thead>
+<tbody id="dispatch-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="page" id="attachments-page" style="display: none;">
+<h2 class="mb-4">المستندات والمرفقات</h2>
+<div class="row mb-4">
+<div class="col-md-6">
+<div class="input-group search-box">
+<input class="form-control" id="search-attachments" placeholder="بحث بالمستند أو المركبة..." type="text"/>
+<button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+</div>
+</div>
+<div class="col-md-6 text-start">
+<button class="btn btn-primary action-add" data-bs-target="#addAttachmentModal" data-bs-toggle="modal">
+<i aria-hidden="true" class="bi bi-plus-circle"></i> إضافة مرفق جديد
+                </button>
+<button class="btn btn-success ms-2 action-export" onclick="vms.exportAttachmentsToExcel()">
+<i aria-hidden="true" class="bi bi-file-earmark-excel"></i> تصدير إلى Excel
+                </button>
+</div>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive table-scroll-container">
+<table class="table table-hover">
+<thead>
+<tr>
+<th>المركبة</th>
+<th>اسم المستند</th>
+<th>نوع المستند</th>
+<th>تاريخ الرفع</th>
+<th>اسم الملف</th>
+<th>ملاحظات</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="attachments-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="page page-settings" id="settings-page" style="display: none;">
+    <h2 class="mb-4" data-translate="settings">الإعدادات</h2>
+    <div class="row">
+        <!-- Left Column -->
+        <div class="col-lg-6">
+            <!-- General Settings Card -->
+            <div class="card mb-4">
+                <div class="card-header" data-translate="general_settings"><i aria-hidden="true" class="bi bi-gear-wide-connected me-2"></i>الإعدادات العامة</div>
+                <div class="card-body">
+                    <h6 class="card-title" data-translate="screen_lock_pin">رمز قفل الشاشة</h6>
+                    <p class="card-text text-muted" data-translate="screen_lock_pin_desc">تغيير رمز PIN المستخدم لفتح الشاشة بعد قفلها.</p>
+                    <div class="input-group" style="max-width: 300px;">
+                        <input class="form-control" data-translate="new_pin_placeholder" id="new-pin-input" inputmode="numeric" maxlength="4" placeholder="أدخل الرمز الجديد (4 أرقام)" type="password"/>
+                        <button class="btn btn-primary" data-translate="save_pin" id="save-pin-btn">حفظ الرمز</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Themes Card -->
+            <div class="card mb-4">
+                <div class="card-header" data-translate="themes"><i aria-hidden="true" class="bi bi-palette-fill me-2"></i>الثيمات</div>
+                <div class="card-body">
+                    <p class="text-muted" data-translate="themes_desc">اختر الثيم المفضل لديك. سيتم تطبيقه على الوضع الليلي.</p>
+                    <div class="row mt-2" id="themes-container">
+                        <!-- Theme cards will be injected here by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Management Card (Danger Zone) -->
+            <div class="card border-danger mb-4">
+                <div class="card-header bg-danger text-white" data-translate="danger_zone"><i aria-hidden="true" class="bi bi-exclamation-triangle-fill me-2"></i>منطقة الخطر</div>
+                <div class="card-body">
+                    <h5 class="card-title" data-translate="reset_system_data">إعادة تعيين بيانات النظام</h5>
+                    <p class="card-text" data-translate="reset_data_desc">
+                        سيؤدي هذا الإجراء إلى حذف جميع البيانات والعودة إلى الحالة الأولية.
+                        <strong>لا يمكن التراجع عن هذا الإجراء.</strong>
+                    </p>
+                    <button class="btn btn-danger action-delete" data-translate="reset_data_now" id="reset-data-btn">إعادة تعيين جميع البيانات الآن</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-6">
+            <!-- Customization Card with Accordion -->
+            <div class="card mb-4">
+                <div class="card-header" data-translate="customize_lists"><i aria-hidden="true" class="bi bi-list-check me-2"></i>تخصيص القوائم</div>
+                <div class="card-body">
+                    <p class="text-muted" data-translate="customize_lists_desc">إدارة الخيارات المتاحة في القوائم المنسدلة عبر النظام.</p>
+                    <div class="accordion" id="customizationAccordion">
+                        <!-- Accordion Item 1: Units -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingUnits">
+                                <button aria-controls="collapseUnits" aria-expanded="true" class="accordion-button" data-bs-target="#collapseUnits" data-bs-toggle="collapse" type="button">
+                                    إدارة الوحدات (يةكة)
+                                </button>
+                            </h2>
+                            <div aria-labelledby="headingUnits" class="accordion-collapse collapse show" data-bs-parent="#customizationAccordion" id="collapseUnits">
+                                <div class="accordion-body">
+                                    <div class="list-group mb-3" id="units-list" style="max-height: 200px; overflow-y: auto;"></div>
+                                    <div class="input-group">
+                                        <input class="form-control" data-translate="id_english_placeholder" id="new-unit-key-input" placeholder="المعرّف (انجليزي)" type="text"/>
+                                        <input class="form-control" data-translate="name_arabic_placeholder" id="new-unit-value-input" placeholder="الاسم (عربي)" type="text"/>
+                                        <button class="btn btn-success" id="add-unit-btn" type="button"><i aria-hidden="true" class="bi bi-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Accordion Item 2: Vehicle Categories -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingVehicleCategories">
+                                <button aria-controls="collapseVehicleCategories" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapseVehicleCategories" data-bs-toggle="collapse" type="button">
+                                    إدارة فئات المركبات (للفلترة)
+                                </button>
+                            </h2>
+                            <div aria-labelledby="headingVehicleCategories" class="accordion-collapse collapse" data-bs-parent="#customizationAccordion" id="collapseVehicleCategories">
+                                <div class="accordion-body">
+                                    <div class="list-group mb-3" id="vehicle-categories-list" style="max-height: 200px; overflow-y: auto;"></div>
+                                    <div class="input-group">
+                                        <input class="form-control" data-translate="id_english_placeholder" id="new-vehicle-category-key-input" placeholder="المعرّف (انجليزي)" type="text"/>
+                                        <input class="form-control" data-translate="name_arabic_placeholder" id="new-vehicle-category-value-input" placeholder="الاسم (عربي)" type="text"/>
+                                        <button class="btn btn-success" id="add-vehicle-category-btn" type="button"><i aria-hidden="true" class="bi bi-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Accordion Item 3: Vehicle Types -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingVehicleTypes">
+                                <button aria-controls="collapseVehicleTypes" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapseVehicleTypes" data-bs-toggle="collapse" type="button">
+                                    إدارة أنواع المركبات (جوَريَ تروَمبيَل)
+                                </button>
+                            </h2>
+                            <div aria-labelledby="headingVehicleTypes" class="accordion-collapse collapse" data-bs-parent="#customizationAccordion" id="collapseVehicleTypes">
+                                <div class="accordion-body">
+                                    <div class="list-group mb-3" id="vehicle-types-list" style="max-height: 200px; overflow-y: auto;"></div>
+                                    <div class="input-group">
+                                        <input class="form-control" data-translate="id_english_placeholder" id="new-vehicle-type-key-input" placeholder="المعرّف (انجليزي)" type="text"/>
+                                        <input class="form-control" data-translate="name_arabic_placeholder" id="new-vehicle-type-value-input" placeholder="الاسم (عربي)" type="text"/>
+                                        <button class="btn btn-success" id="add-vehicle-type-btn" type="button"><i aria-hidden="true" class="bi bi-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Accordion Item 4: Note Categories -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingNoteCategories">
+                                <button aria-controls="collapseNoteCategories" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapseNoteCategories" data-bs-toggle="collapse" type="button">
+                                    إدارة تصنيفات الملاحظات (تيَبيني)
+                                </button>
+                            </h2>
+                            <div aria-labelledby="headingNoteCategories" class="accordion-collapse collapse" data-bs-parent="#customizationAccordion" id="collapseNoteCategories">
+                                <div class="accordion-body">
+                                    <div class="list-group mb-3" id="note-categories-list" style="max-height: 200px; overflow-y: auto;"></div>
+                                    <div class="input-group">
+                                        <input class="form-control" data-translate="id_english_placeholder" id="new-note-category-key-input" placeholder="المعرّف (انجليزي)" type="text"/>
+                                        <input class="form-control" data-translate="name_arabic_placeholder" id="new-note-category-value-input" placeholder="الاسم (عربي)" type="text"/>
+                                        <input class="form-control form-control-color" data-translate="choose_category_color" id="new-note-category-color-input" title="اختر لون التصنيف" type="color" value="#6c757d"/>
+                                        <button class="btn btn-success" id="add-note-category-btn" type="button"><i aria-hidden="true" class="bi bi-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audit Log Card (Full Width) -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-header" data-translate="system_audit_log"><i aria-hidden="true" class="bi bi-journal-text me-2"></i>سجل تدقيق النظام</div>
+                <div class="card-body">
+                    <p class="text-muted" data-translate="audit_log_desc">عرض للإجراءات الهامة التي تم تنفيذها في النظام مثل الإضافة والتعديل والحذف.</p>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label" data-translate="filter_by_user" for="audit-log-user-filter">فلترة حسب المستخدم:</label>
+                            <select class="form-select" id="audit-log-user-filter"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" data-translate="filter_by_action" for="audit-log-action-filter">فلترة حسب الإجراء:</label>
+                            <select class="form-select" id="audit-log-action-filter">
+                                <option data-translate="all_actions" value="">كل الإجراءات</option>
+                                <!-- Options will be populated by JS -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive table-scroll-container" style="max-height: 50vh;">
+                        <table class="table table-sm" data-translate-headers="timestamp,user,action,details">
+                            <thead>
+                                <tr>
+                                    <th>التوقيت</th><th>المستخدم</th><th>الإجراء</th><th>التفاصيل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-log-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="page" id="dashboard-page">
+<!-- Welcome Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+<div>
+<h2 class="mb-1" id="dashboard-welcome">لوحة التحكم</h2>
+<p class="text-muted mb-0" id="dashboard-date"></p>
+</div>
+<div class="text-start">
+<button class="btn btn-primary" id="refresh-dashboard-btn" onclick="vms.renderAll()"><i aria-hidden="true" class="bi bi-arrow-clockwise"></i> تحديث</button>
+</div>
+</div>
+<!-- Stats Cards -->
+<div class="row">
+<!-- ✨ تم تحديث البطاقات لتكون أكثر استجابة للشاشات المختلفة -->
+<div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+<div class="stats-card total" data-filter-status="" data-page="vehicles">
+<div class="stats-card-content">
+<h3 id="total-vehicles">24</h3>
+<p>إجمالي المركبات</p>
+</div>
+<i aria-hidden="true" class="bi bi-truck stats-card-icon"></i>
+</div>
+</div>
+<div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+<div class="stats-card active" data-filter-status="active" data-page="vehicles">
+<div class="stats-card-content">
+<h3 id="active-vehicles">18</h3>
+<p>مركبات نشطة</p>
+</div>
+<i aria-hidden="true" class="bi bi-check-circle-fill stats-card-icon"></i>
+</div>
+</div>
+<div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+<div class="stats-card maintenance" data-filter-status="maintenance" data-page="vehicles">
+<div class="stats-card-content">
+<h3 id="maintenance-vehicles">4</h3>
+<p>مركبات تحت الصيانة</p>
+</div>
+<i aria-hidden="true" class="bi bi-tools stats-card-icon"></i>
+</div>
+</div>
+<div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+<div class="stats-card inactive" data-filter-status="inactive" data-page="vehicles">
+<div class="stats-card-content">
+<h3 id="inactive-vehicles">2</h3>
+<p>مركبات غير نشطة</p>
+</div>
+<i aria-hidden="true" class="bi bi-x-circle-fill stats-card-icon"></i>
+</div>
+</div>
+<div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+<div class="stats-card drivers" data-page="drivers">
+<div class="stats-card-content">
+<h3 id="total-drivers">0</h3>
+<p>إجمالي السائقين</p>
+</div>
+<i aria-hidden="true" class="bi bi-person-badge stats-card-icon"></i>
+</div>
+</div>
+<div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+<div class="stats-card maqtura" data-page="maqtura">
+<div class="stats-card-content">
+<h3 id="total-maqtura">0</h3>
+<p>إجمالي المقتورات</p>
+</div>
+<i aria-hidden="true" class="bi bi-truck-flatbed stats-card-icon"></i>
+</div>
+</div>
+<div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+<div class="stats-card notes" data-page="notes">
+<div class="stats-card-content">
+<h3 id="active-notes">0</h3>
+<p>ملاحظاتك النشطة</p>
+</div>
+<i aria-hidden="true" class="bi bi-journal-bookmark-fill stats-card-icon"></i>
+</div>
+</div>
+<div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+<div class="stats-card notes" data-page="notes">
+<div class="stats-card-content">
+<h3 id="active-notes">0</h3>
+<p>ملاحظاتك النشطة</p>
+</div>
+<i aria-hidden="true" class="bi bi-journal-bookmark-fill stats-card-icon"></i>
+</div>
+</div>
+</div>
+<!-- Charts Row -->
+<div class="row">
+    <!-- ✨ تحسين: استخدام تخطيط شبكي لتنظيم أفضل للوحة التحكم -->
+    <div class="dashboard-grid">
+        <div class="dashboard-main">
+            <!-- Charts will go here -->
+            <div class="card mb-4"><div class="card-header"><i aria-hidden="true" class="bi bi-pie-chart-fill"></i> توزيع المركبات حسب الحالة</div><div class="card-body" style="height: 400px;"><canvas id="vehicleStatusChart"></canvas></div></div>
+            <div class="card mb-4"><div class="card-header"><i aria-hidden="true" class="bi bi-bar-chart-line-fill"></i> توزيع المركبات حسب الوحدة</div><div class="card-body" style="height: 350px;"><canvas id="vehicleUnitChart"></canvas></div></div>
+        </div>
+        <div class="dashboard-sidebar">
+            <!-- ✨ إضافة: بطاقة جديدة للتنبيهات الهامة --><div class="card kpi-card mb-4" id="expiry-alerts-card" style="display: none;">
+<div class="card-header"><i aria-hidden="true" class="bi bi-shield-exclamation"></i> تنبيهات هامة</div>
+<div class="card-body">
+<h6>مركبات ستنتهي سانويتها قريباً</h6>
+<div class="table-responsive">
+<table class="table table-sm table-borderless">
+<tbody id="expiry-alerts-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+            <!-- ✨ تحسين: إعادة تصميم قائمة آخر النشاطات --><div class="card activity-feed">
+<div class="card-header"><i aria-hidden="true" class="bi bi-activity"></i> آخر النشاطات</div>
+<div class="card-body" id="recent-activity-list">
+<div class="text-muted text-center p-3">لا توجد نشاطات حديثة.</div>
+</div>
+</div>
+        </div>
+    </div>
+</div>
+</div> <!-- end of dashboard-page -->
+<!-- Notes Page -->
+<div class="page" id="notes-page" style="display: none;">
+    <h2 class="mb-4">تيَبيني</h2>
+    <div class="row mb-4 align-items-center">
+        <div class="col-lg-4">
+            <div class="input-group search-box">
+                <input class="form-control" id="search-notes" placeholder="بحث في محتوى الملاحظات..." type="text"/>
+                <button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+            </div>
+        </div>
+        <div class="col-lg-8 d-flex justify-content-end align-items-center gap-2">
+            <!-- Filters -->
+            <select class="form-select" id="filter-notes-category" style="width: auto;">
+                <option value="">كل التصنيفات</option>
+                <!-- Options will be populated by JS -->
+            </select>
+            <div class="btn-group" id="filter-notes-status" role="group">
+                <input autocomplete="off" class="btn-check" id="notes-status-active" name="notes-status" type="radio" value="active" checked/>
+                <label class="btn btn-outline-success" for="notes-status-active"><i aria-hidden="true" class="bi bi-check-circle"></i> النشطة</label>
+
+                <input autocomplete="off" class="btn-check" id="notes-status-archived" name="notes-status" type="radio" value="archived"/>
+                <label class="btn btn-outline-secondary" for="notes-status-archived"><i aria-hidden="true" class="bi bi-archive"></i> المؤرشفة</label>
+            </div>
+            <!-- Actions -->
+            <button class="btn btn-primary action-add" data-bs-target="#addNoteModal" data-bs-toggle="modal">
+                <i aria-hidden="true" class="bi bi-plus-circle"></i> تيَبيني
+            </button>
+            <button class="btn btn-info" id="print-notes-btn">
+                <i aria-hidden="true" class="bi bi-printer-fill"></i> طباعة
+            </button>
+        </div>
+    </div>
+    <div class="row" id="notes-container">
+        <!-- Note cards will be injected here by JS -->
+        <p class="text-center text-muted">لا توجد ملاحظات لعرضها. قم بإضافة ملاحظة جديدة.</p>
+    </div>
+</div>
+<!-- Vehicles Page -->
+<div class="page" id="vehicles-page" style="display: none;">
+<h2 class="mb-4">المركبات</h2>
+<!-- Search and Filter -->
+<div class="row mb-4">
+<div class="col-md-6">
+<div class="input-group search-box">
+<input class="form-control" id="search-vehicles" placeholder="بحث بالاسم، اللوحة، الشاصي، المالك، أو السائق..." type="text"/>
+<button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+</div>
+</div>
+<div class="col-md-6 text-start">
+<button class="btn btn-primary action-add" data-bs-target="#addVehicleModal" data-bs-toggle="modal">
+<i aria-hidden="true" class="bi bi-plus-circle"></i> إضافة مركبة
+                    </button>
+<button class="btn btn-danger ms-2 action-delete" id="delete-all-vehicles-btn">
+<i aria-hidden="true" class="bi bi-trash-fill"></i> حذف جميع المركبات
+                    </button>
+<button class="btn btn-success ms-2" id="import-column-btn" title="استيراد وتحديث بيانات عمود واحد فقط">
+<i aria-hidden="true" class="bi bi-layout-three-columns"></i> استيراد عمود
+                    </button>
+<button class="btn btn-secondary ms-2 action-export" onclick="vms.exportVehicles()">
+<i aria-hidden="true" class="bi bi-download"></i> تصدير
+                    </button>
+<button class="btn btn-info ms-2" id="print-report-btn">
+<i aria-hidden="true" class="bi bi-printer-fill"></i> طباعة تقرير
+                    </button>
+</div>
+</div>
+<div class="filter-section">
+<div class="row">
+<div class="col-md-4">
+<select class="form-select" id="filter-type">
+<option value="">النوع</option>
+</select>
+</div>
+<div class="col-md-4">
+<select class="form-select" id="filter-status">
+<option value="">الحالة</option>
+<option value="active">نشطة</option>
+<option value="maintenance">تحت الصيانة</option>
+<option value="inactive">غير نشطة</option>
+</select>
+</div>
+<div class="col-md-4">
+<select class="form-select" id="filter-location">
+<option value="">الوحدة</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Vehicles Table -->
+<div class="card mt-4">
+<div class="card-header">
+<h5 class="mb-0">قائمة المركبات</h5>
+</div>
+<div class="card-body">
+<div class="table-responsive table-scroll-container">
+<table class="table table-hover">
+<thead>
+<tr>
+<th class="sortable-header" data-sort="sequence">تسلسل</th>
+<th class="sortable-header" data-sort="plateNumber">تابلو تروَمبيَل</th>
+<th>جورىَ ذمارة</th>
+<th class="sortable-header" data-sort="vehicleType">جوَريَ تروَمبيَل</th>
+<th class="sortable-header" data-sort="name">ناظي ترومبيَل</th>
+<th>ذمارة شاصيَ</th>
+<th>رقم المحرك</th>
+<th class="sortable-header" data-sort="year">موَديَل</th>
+<th>رةنط</th>
+<th class="sortable-header" data-sort="unit">يةكة</th>
+<th>ثلة</th>
+<th class="sortable-header" data-sort="ownerName">ناظيَ خاون تروَمبيَل</th>
+<th>ثاية</th>
+<th>ذمارة موبايل</th>
+<th>ثٍلة شوَفيَر/1</th>
+<th>ناظيَ شوَفيَر /1</th>
+<th>جوَري موَلةت</th>
+<th>ذمارة موبايل شوَفيَر</th>
+<th>ثلة شوفيَر /2</th>
+<th>ناظيَ شوفيَري /2</th>
+<th>جوَري موَلةت 2</th>
+<th>ذمارة موبايل شوَفيَر 2</th>
+<th>ثستون</th>
+<th>جوريَ طيَر</th>
+<th>جوريَ سوتةمةني</th>
+<th>عدد المقاعد</th>
+<th>مستند</th>
+<th>ريكةفتي مستند</th>
+<th>بةرواري دةرضوو سالنامة</th>
+<th class="sortable-header" data-sort="registrationExpiryDate">بةرواري بسةرفةضون</th>
+<th>حالة الاستخدام</th>
+<th class="sortable-header" data-sort="status">حالا</th>
+<th>تيَبيني</th>
+<th>ذمارة مستند</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="vehicles-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Template for a single vehicle row -->
+<template id="vehicle-row-template">
+<tr data-vehicle-id="">
+<td data-col="sequence"></td>
+<td data-col="plateNumber"></td>
+<td data-col="plateType"></td>
+<td data-col="vehicleType"></td>
+<td data-col="name"></td>
+<td data-col="chassisNumber"></td>
+<td data-col="engineNumber"></td>
+<td data-col="year"></td>
+<td data-col="color"></td>
+<td data-col="unit"></td>
+<td data-col="ownerRank"></td>
+<td data-col="ownerName"></td>
+<td data-col="ownerPosition"></td>
+<td data-col="ownerPhone"></td>
+<td data-col="driver1Rank"></td>
+<td data-col="driver1Name"></td>
+<td data-col="driver1License"></td>
+<td data-col="driver1Phone"></td>
+<td data-col="driver2Rank"></td>
+<td data-col="driver2Name"></td>
+<td data-col="driver2License"></td>
+<td data-col="driver2Phone"></td>
+<td data-col="engineSize"></td>
+<td data-col="transmission"></td>
+<td data-col="fuelType"></td>
+<td data-col="seats"></td>
+<td data-col="hasDocument"></td>
+<td data-col="documentDate"></td>
+<td data-col="registrationIssueDate"></td>
+<td data-col="registrationExpiryDate"></td>
+<td data-col="usageState"></td>
+<td data-col="status"></td>
+<td data-col="notes"></td>
+<td data-col="documentNumber"></td>
+<td class="action-buttons">
+<button class="btn btn-sm btn-primary btn-view" data-bs-toggle="tooltip" title="عرض"><i aria-hidden="true" class="bi bi-eye"></i></button>
+<button class="btn btn-sm btn-secondary action-edit btn-edit" data-bs-toggle="tooltip" title="تعديل"><i aria-hidden="true" class="bi bi-pencil"></i></button>
+<button class="btn btn-sm btn-success btn-sell" data-bs-toggle="tooltip" title="بيع"><i aria-hidden="true" class="bi bi-cash-coin"></i></button>
+<button class="btn btn-sm btn-info btn-print" data-bs-toggle="tooltip" title="طباعة"><i aria-hidden="true" class="bi bi-printer"></i></button>
+<button class="btn btn-sm btn-danger action-delete btn-delete" data-bs-toggle="tooltip" title="حذف"><i aria-hidden="true" class="bi bi-trash"></i></button>
+</td>
+</tr>
+</template>
+<!-- Drivers Page -->
+<div class="page" id="drivers-page" style="display: none;">
+<h2 class="mb-4">السائقون</h2>
+<!-- Search and Filter -->
+<div class="row mb-4">
+<div class="col-md-6">
+<div class="input-group search-box">
+<input class="form-control" id="search-drivers" placeholder="بحث عن سائق..." type="text"/>
+<button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+</div>
+</div>
+<div class="col-md-6 text-start">
+<button class="btn btn-primary action-add" data-bs-target="#addDriverModal" data-bs-toggle="modal">
+<i aria-hidden="true" class="bi bi-plus-circle"></i> إضافة سائق
+                    </button>
+<button class="btn btn-secondary ms-2 action-export" onclick="vms.exportDrivers()">
+<i aria-hidden="true" class="bi bi-download"></i> تصدير
+                    </button>
+<button class="btn btn-info ms-2" id="print-drivers-report-btn">
+<i aria-hidden="true" class="bi bi-printer-fill"></i> طباعة تقرير
+                    </button>
+</div>
+</div>
+<div class="filter-section">
+<div class="row">
+<div class="col-md-3">
+<select class="form-select" id="filter-rank">
+<option value="">الرتبة</option>
+<option value="officer">ضابط</option>
+<option value="nco">ضابط صف</option>
+<option value="soldier">جندي</option>
+</select>
+</div>
+<div class="col-md-3">
+<select class="form-select" id="filter-license">
+<option value="">نوع الرخصة</option>
+<option value="heavy">ثقيلة</option>
+<option value="medium">متوسطة</option>
+<option value="light">خفيفة</option>
+</select>
+</div>
+<div class="col-md-3">
+<select class="form-select" id="filter-status-driver">
+<option value="">الحالة</option>
+<option value="active">نشط</option>
+<option value="leave">في إجازة</option>
+<option value="sick">في إجازة مرضية</option>
+</select>
+</div>
+<div class="col-md-3">
+<button class="btn btn-secondary w-100" id="reset-driver-filters">
+<i aria-hidden="true" class="bi bi-arrow-clockwise"></i> إعادة تعيين
+                        </button>
+</div>
+</div>
+</div>
+<!-- Drivers Table -->
+<div class="card">
+<div class="card-header">
+<h5 class="mb-0">قائمة السائقين</h5>
+</div>
+<div class="card-body">
+<div class="table-responsive table-scroll-container">
+<table class="table table-hover">
+<thead>
+<tr>
+<th>الاسم</th>
+<th>الرتبة</th>
+<th>الرقم العسكري</th>
+<th>رخصة القيادة</th>
+<th>المركبة الحالية</th>
+<th>الحالة</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="drivers-table-body">
+<!-- سيتم ملؤها ديناميكيًا -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Maqtura Page (Placeholder) -->
+<div class="page" id="maqtura-page" style="display: none;">
+<h2 class="mb-4">مقتورا</h2>
+<div class="card">
+<div class="card-body text-center p-5">
+<i aria-hidden="true" class="bi bi-cone-striped display-1 text-warning"></i>
+<h5 class="mt-3">هذه الصفحة قيد التطوير</h5>
+<p class="text-muted">سيتم إضافة وظائف إدارة المقتورات قريبًا.</p>
+</div>
+</div>
+</div>
+<!-- ✨ إضافة: صفحة جديدة لإدارة الصيانة -->
+<div class="page" id="maintenance-page" style="display: none;">
+<h2 class="mb-4">إدارة الصيانة</h2>
+<div class="row mb-4">
+<div class="col-md-6">
+<div class="input-group search-box">
+<input class="form-control" id="search-maintenance" placeholder="بحث بالمركبة، نوع الخدمة، أو الملاحظات..." type="text"/>
+<button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+</div>
+</div>
+<div class="col-md-6 text-start">
+<button class="btn btn-primary action-add" data-bs-target="#addMaintenanceModal" data-bs-toggle="modal">
+<i aria-hidden="true" class="bi bi-plus-circle"></i> إضافة سجل صيانة
+                </button>
+</div>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive table-scroll-container">
+<table class="table table-hover">
+<thead>
+<tr>
+<th>المركبة</th>
+<th>تاريخ الصيانة</th>
+<th>نوع الخدمة</th>
+<th>التكلفة</th>
+<th>الحالة</th>
+<th>ملاحظات</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="maintenance-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Tires and Batteries Page -->
+<div class="page" id="parts-log-page" style="display: none;">
+<h2 class="mb-4">تومارى كةل و ثةل</h2>
+<div class="row mb-4">
+<div class="col-md-6">
+<div class="input-group search-box">
+<input class="form-control" id="search-parts-log" placeholder="بحث برقم المركبة أو الشاصي..." type="text"/>
+<button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+</div>
+</div>
+<div class="col-md-6 text-start">
+<button class="btn btn-primary action-add" data-bs-target="#partLogModal" data-bs-toggle="modal">
+<i aria-hidden="true" class="bi bi-plus-circle"></i> إضافة سجل جديد
+                    </button>
+</div>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive table-scroll-container">
+<table class="table table-hover">
+<thead>
+<tr>
+<th>رقم المركبة</th>
+<th>رقم الشاصي</th>
+<th>الوحدة</th>
+<th>العنصر</th>
+<th>رقم كتاب الصيانة</th>
+<th>تاريخ كتاب الصيانة</th>
+<th>رقم مستند الإدخال</th>
+<th>تاريخ مستند الإدخال</th>
+<th>رقم مستند الاخراج</th>
+<th>عدد القطع</th>
+<th>حالة الإدخال</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="parts-log-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Plango Aliat Page -->
+<div class="page" id="plango-aliat-page" style="display: none;">
+<h2 class="mb-4">بلانجو ئاليات</h2>
+<div class="row mb-4">
+<div class="col-md-6">
+<div class="input-group search-box">
+<input class="form-control" id="search-plango-aliat" placeholder="بحث..." type="text"/>
+<button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+</div>
+</div>
+<div class="col-md-6 text-start">
+<button class="btn btn-primary action-add" data-bs-target="#addPlangoAliatModal" data-bs-toggle="modal">
+<i aria-hidden="true" class="bi bi-plus-circle"></i> إضافة سجل جديد
+                    </button>
+<button class="btn btn-info ms-2" id="import-plango-aliat-btn">
+<i aria-hidden="true" class="bi bi-file-earmark-arrow-down"></i> استيراد من Excel
+                    </button>
+<button class="btn btn-success ms-2 action-export" onclick="vms.exportPlangoAliatToExcel()">
+<i aria-hidden="true" class="bi bi-file-earmark-excel"></i> تصدير إلى Excel
+                    </button>
+</div>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive table-scroll-container">
+<table class="table table-hover">
+<thead>
+<tr>
+<th class="align-middle" rowspan="2">ز</th>
+<th class="align-middle" rowspan="2">بةرواري مستند</th>
+<th class="align-middle" rowspan="2">ذ.مستند</th>
+<th class="align-middle" rowspan="2">لة / بو</th>
+<th class="align-middle" rowspan="2">بري هاتوو</th>
+<th class="align-middle" rowspan="2">بري خةرج كراو</th>
+<th class="align-middle" rowspan="2">طةراوةي يةكة</th>
+<th class="align-middle" rowspan="2">مزايدة</th>
+<th class="align-middle" rowspan="2">تةلةف</th>
+<th class="align-middle" rowspan="2">خسارة</th>
+<th class="align-middle" rowspan="2">بةكاربيت</th>
+<th class="text-center" colspan="4">هةلويستيَ كوطةه</th>
+<th class="align-middle" rowspan="2">هةلويستيَ طشتي</th>
+<th class="align-middle" rowspan="2">تيبيني</th>
+<th class="align-middle" rowspan="2">الإجراءات</th>
+</tr>
+<tr>
+<th>نوي</th>
+<th>بكار هاتوو</th>
+<th>لةكار كةوتوو</th>
+<th>كو</th>
+</tr>
+</thead>
+<tbody id="plango-aliat-table-body">
+<tr>
+<td class="text-center p-4" colspan="17">لا توجد بيانات لعرضها حالياً.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Plango Parts & Tools Page -->
+<div class="page" id="plango-parts-tools-page" style="display: none;">
+<h2 class="mb-4">بلانجو كةل و ثةل</h2>
+<div class="row mb-4">
+<div class="col-md-6">
+<div class="input-group search-box">
+<input class="form-control" id="search-plango-parts-tools" placeholder="بحث..." type="text"/>
+<button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+</div>
+</div>
+<div class="col-md-6 text-start">
+<button class="btn btn-primary action-add" data-bs-target="#addPlangoPartToolModal" data-bs-toggle="modal">
+<i aria-hidden="true" class="bi bi-plus-circle"></i> إضافة سجل جديد
+                    </button>
+<button class="btn btn-info ms-2" id="import-plango-parts-tools-btn">
+<i aria-hidden="true" class="bi bi-file-earmark-arrow-down"></i> استيراد من Excel
+                    </button>
+<button class="btn btn-success ms-2 action-export" onclick="vms.exportPlangoPartsToolsToExcel()">
+<i aria-hidden="true" class="bi bi-file-earmark-excel"></i> تصدير إلى Excel
+                    </button>
+</div>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive table-scroll-container">
+<table class="table table-hover">
+<thead>
+<tr>
+<th class="align-middle" rowspan="2">ز</th>
+<th class="align-middle" rowspan="2">بةرواري مستند</th>
+<th class="align-middle" rowspan="2">ذ.مستند</th>
+<th class="align-middle" rowspan="2">لة / بو</th>
+<th class="align-middle" rowspan="2">بري هاتوو</th>
+<th class="align-middle" rowspan="2">بري خةرج كراو</th>
+<th class="align-middle" rowspan="2">طةراوةي يةكة</th>
+<th class="align-middle" rowspan="2">مزايدة</th>
+<th class="align-middle" rowspan="2">تةلةف</th>
+<th class="align-middle" rowspan="2">خسارة</th>
+<th class="align-middle" rowspan="2">بةكاربيت</th>
+<th class="text-center" colspan="4">هةلويستيَ كوطةه</th>
+<th class="align-middle" rowspan="2">هةلويستيَ طشتي</th>
+<th class="align-middle" rowspan="2">تيبيني</th>
+<th class="align-middle" rowspan="2">الإجراءات</th>
+</tr>
+<tr>
+<th>نوي</th>
+<th>بكار هاتوو</th>
+<th>لةكار كةوتوو</th>
+<th>كو</th>
+</tr>
+</thead>
+<tbody id="plango-parts-tools-table-body">
+<tr>
+<td class="text-center p-4" colspan="17">لا توجد بيانات لعرضها حالياً.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Sold Vehicles Page -->
+<div class="page" id="sold-vehicles-page" style="display: none;">
+    <h2 class="mb-4">المركبات المباعة</h2>
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="input-group search-box">
+                <input class="form-control" id="search-sold-vehicles" placeholder="بحث في المركبات المباعة..." type="text"/>
+                <button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive table-scroll-container">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>اسم المركبة</th><th>رقم اللوحة</th><th>رقم الشاصي</th><th>تاريخ البيع</th><th>الوحدة</th><th>رقم كتاب البيع</th><th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sold-vehicles-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Users Page -->
+<div class="page page-settings" id="users-page" style="display: none;">
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h2 class="mb-0">إدارة المستخدمين</h2>
+<button class="btn btn-primary action-add" data-bs-target="#addUserModal" data-bs-toggle="modal">
+<i aria-hidden="true" class="bi bi-person-plus-fill"></i> إضافة مستخدم جديد
+            </button>
+</div>
+<p class="text-muted">إدارة حسابات المستخدمين وصلاحياتهم وحالتهم.</p>
+
+<!-- Search and Filter -->
+<div class="row mb-4">
+<div class="col-md-6">
+<div class="input-group search-box">
+<input class="form-control" id="search-users" placeholder="بحث باسم المستخدم أو الاسم الكامل..." type="text"/>
+<button class="btn btn-primary" type="button"><i aria-hidden="true" class="bi bi-search"></i></button>
+</div>
+</div>
+<div class="col-md-4">
+<select class="form-select" id="filter-user-role">
+<option value="">كل الأدوار</option>
+<option value="admin">مسؤول</option>
+<option value="editor">محرر</option>
+<option value="maintenance_manager">مدير صيانة</option>
+<option value="fuel_manager">مدير وقود</option>
+<option value="viewer">مشاهد</option>
+</select>
+</div>
+</div>
+
+<div class="card">
+<div class="card-body">
+<div class="table-responsive table-scroll-container">
+<table class="table table-hover">
+<thead>
+<tr>
+<th>اسم المستخدم</th>
+<th>الاسم الكامل</th><th>الدور</th>
+<th>آخر دخول</th><th>الحالة</th><th>الإجراءات</th></tr>
+</thead>
+<tbody id="users-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div> <!-- end main-content -->
+<!-- Edit Attachment Modal -->
+<div aria-hidden="true" class="modal fade" id="editAttachmentModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">تعديل المرفق</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="edit-attachment-form" onsubmit="event.preventDefault(); updateAttachmentHandler();">
+<input id="edit-attachment-id" type="hidden"/>
+<div class="mb-3">
+<label class="form-label" for="edit-attachment-vehicle-name">المركبة</label>
+<input class="form-control" id="edit-attachment-vehicle-name" readonly="" type="text"/>
+</div>
+<div class="mb-3"><label class="form-label" for="edit-attachment-name">اسم المستند</label><input class="form-control" id="edit-attachment-name" required="" type="text"/></div>
+<div class="mb-3">
+<label class="form-label" for="edit-attachment-type">نوع المستند</label>
+<select class="form-select" id="edit-attachment-type" required=""><option value="ownership">ملكية</option><option value="insurance">تأمين</option><option value="inspection">تقرير فحص</option><option value="other">أخرى</option></select>
+</div>
+<div class="mb-3"><label class="form-label" for="edit-attachment-notes">ملاحظات</label><textarea class="form-control" id="edit-attachment-notes" rows="3"></textarea></div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary action-edit" form="edit-attachment-form" type="submit">حفظ التعديلات</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Attachment Modal -->
+<div aria-hidden="true" class="modal fade" id="addAttachmentModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">إضافة مرفق جديد</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="add-attachment-form" onsubmit="event.preventDefault(); saveAttachmentHandler();">
+<div class="mb-3">
+<label class="form-label" for="attachment-vehicle">اختر المركبة</label>
+<select class="form-select" id="attachment-vehicle" required=""></select>
+</div>
+<div class="mb-3">
+<label class="form-label" for="attachment-name">اسم المستند</label>
+<input class="form-control" id="attachment-name" required="" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="attachment-type">نوع المستند</label>
+<select class="form-select" id="attachment-type" required=""><option value="ownership">ملكية</option><option value="insurance">تأمين</option><option value="inspection">تقرير فحص</option><option value="other">أخرى</option></select>
+</div>
+<div class="mb-3">
+<label class="form-label" for="attachment-file">اختر الملف</label>
+<input class="form-control" id="attachment-file" required="" type="file"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="attachment-notes">ملاحظات</label>
+<textarea class="form-control" id="attachment-notes" rows="2"></textarea>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary action-add" form="add-attachment-form" type="submit">حفظ المرفق</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add/Edit Dispatch Modal -->
+<div aria-hidden="true" class="modal fade" id="addDispatchModal" tabindex="-1">
+<div class="modal-dialog modal-xl">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="dispatch-modal-title">إضافة سجل تسليم واستلام</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="dispatch-form" onsubmit="event.preventDefault(); saveDispatchHandler();">
+<input id="dispatch-id" type="hidden"/>
+<h6><i class="bi bi-truck"></i> معلومات المركبة وتاريخ التسليم</h6><hr/>
+<div class="row mb-3">
+<div class="col-md-8"><label class="form-label" for="dispatch-vehicle">المركبة</label><select class="form-select" id="dispatch-vehicle" required=""></select></div>
+<div class="col-md-4"><label class="form-label" for="dispatch-handover-date">تاريخ التسليم</label><input class="form-control" id="dispatch-handover-date" required="" type="date"/></div>
+</div>
+<h6><i aria-hidden="true" class="bi bi-person-up"></i> المالك القديم</h6><hr/>
+<div class="row mb-3">
+<div class="col-md-4"><label class="form-label" for="dispatch-old-owner-name">الاسم</label><input class="form-control" id="dispatch-old-owner-name" required="" type="text"/></div>
+<div class="col-md-4"><label class="form-label" for="dispatch-old-owner-rank">الرتبة</label><input class="form-control" id="dispatch-old-owner-rank" type="text"/></div>
+<div class="col-md-4"><label class="form-label" for="dispatch-old-owner-unit">الوحدة</label><input class="form-control" id="dispatch-old-owner-unit" type="text"/></div>
+</div>
+<h6><i aria-hidden="true" class="bi bi-person-down"></i> المالك الجديد</h6><hr/>
+<div class="row mb-3">
+<div class="col-md-4"><label class="form-label" for="dispatch-new-owner-name">الاسم</label><input class="form-control" id="dispatch-new-owner-name" required="" type="text"/></div>
+<div class="col-md-4"><label class="form-label" for="dispatch-new-owner-rank">الرتبة</label><input class="form-control" id="dispatch-new-owner-rank" type="text"/></div>
+<div class="col-md-4"><label class="form-label" for="dispatch-new-owner-unit">الوحدة</label><input class="form-control" id="dispatch-new-owner-unit" type="text"/></div>
+</div>
+<h6><i aria-hidden="true" class="bi bi-file-earmark-text"></i> معلومات المستند</h6><hr/>
+<div class="row mb-3"><div class="col-md-6"><label class="form-label" for="dispatch-document-number">رقم المستند الخاص بالتبديل</label><input class="form-control" id="dispatch-document-number" type="text"/></div><div class="col-md-6"><label class="form-label" for="dispatch-document-date">تاريخ المستند</label><input class="form-control" id="dispatch-document-date" type="date"/></div></div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary action-add" form="dispatch-form" type="submit">حفظ السجل</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Driver Modal -->
+<div aria-hidden="true" class="modal fade" id="addDriverModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">إضافة سائق جديد</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="add-driver-form" onsubmit="event.preventDefault(); saveDriverHandler();">
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="driver-name">الاسم الكامل</label><input class="form-control" id="driver-name" required="" type="text"/></div>
+<div class="col-md-6"><label class="form-label" for="driver-rank">الرتبة</label><select class="form-select" id="driver-rank" required=""><option value="officer">ضابط</option><option value="nco">ضابط صف</option><option value="soldier">جندي</option></select></div>
+</div>
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="driver-military-number">الرقم العسكري</label><input class="form-control" id="driver-military-number" required="" type="text"/></div>
+<div class="col-md-6"><label class="form-label" for="driver-phone">رقم الهاتف</label><input class="form-control" id="driver-phone" type="tel"/></div>
+</div>
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="driver-license">نوع الرخصة</label><select class="form-select" id="driver-license" required=""><option value="heavy">ثقيلة</option><option value="medium">متوسطة</option><option value="light">خفيفة</option></select></div>
+<div class="col-md-6"><label class="form-label" for="driver-status">الحالة</label><select class="form-select" id="driver-status" required=""><option value="active">نشط</option><option value="leave">في إجازة</option><option value="sick">في إجازة مرضية</option></select></div>
+</div>
+<div class="mb-3">
+<label class="form-label" for="driver-notes">ملاحظات</label>
+<textarea class="form-control" id="driver-notes" rows="3"></textarea>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary action-add" form="add-driver-form" type="submit">حفظ السائق</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Edit Driver Modal -->
+<div aria-hidden="true" class="modal fade" id="editDriverModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">تعديل بيانات السائق</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="edit-driver-form" onsubmit="event.preventDefault(); updateDriverHandler();">
+<input id="edit-driver-id" type="hidden"/>
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="edit-driver-name">الاسم الكامل</label><input class="form-control" id="edit-driver-name" required="" type="text"/></div>
+<div class="col-md-6"><label class="form-label" for="edit-driver-rank">الرتبة</label><select class="form-select" id="edit-driver-rank" required=""><option value="officer">ضابط</option><option value="nco">ضابط صف</option><option value="soldier">جندي</option></select></div>
+</div>
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="edit-driver-military-number">الرقم العسكري</label><input class="form-control" id="edit-driver-military-number" required="" type="text"/></div>
+<div class="col-md-6"><label class="form-label" for="edit-driver-phone">رقم الهاتف</label><input class="form-control" id="edit-driver-phone" type="tel"/></div>
+</div>
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="edit-driver-license">نوع الرخصة</label><select class="form-select" id="edit-driver-license" required=""><option value="heavy">ثقيلة</option><option value="medium">متوسطة</option><option value="light">خفيفة</option></select></div>
+<div class="col-md-6"><label class="form-label" for="edit-driver-status">الحالة</label><select class="form-select" id="edit-driver-status" required=""><option value="active">نشط</option><option value="leave">في إجازة</option><option value="sick">في إجازة مرضية</option></select></div>
+</div>
+<div class="mb-3">
+<label class="form-label" for="edit-driver-notes">ملاحظات</label>
+<textarea class="form-control" id="edit-driver-notes" rows="3"></textarea>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary action-edit" form="edit-driver-form" type="submit">حفظ التعديلات</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add/Edit Vehicle Modal -->
+<div aria-hidden="true" class="modal fade" id="addVehicleModal" tabindex="-1">
+<div class="modal-dialog modal-xl">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">إضافة مركبة جديدة</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form class="vehicle-form" id="add-vehicle-form" onsubmit="event.preventDefault(); saveVehicleHandler();">
+<!-- The form content will be dynamically generated by JS -->
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary action-add" form="add-vehicle-form" type="submit">حفظ</button>
+</div>
+</div>
+</div>
+</div>
+<!-- View Vehicle Modal -->
+<div aria-hidden="true" class="modal fade" id="viewVehicleModal" tabindex="-1">
+<div class="modal-dialog modal-xl">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="view-vehicle-title">تفاصيل المركبة</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body" id="view-vehicle-body">
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" id="vehicleDetailsTab" role="tablist">
+<li class="nav-item" role="presentation">
+<button aria-controls="info-content" aria-selected="true" class="nav-link active" data-bs-target="#info-tab-content" data-bs-toggle="tab" id="info-tab" role="tab" type="button"><i aria-hidden="true" class="bi bi-info-circle-fill me-2"></i>معلومات أساسية</button>
+</li>
+<li class="nav-item" role="presentation">
+<button aria-controls="owner-driver-content" aria-selected="false" class="nav-link" data-bs-target="#owner-driver-tab-content" data-bs-toggle="tab" id="owner-driver-tab" role="tab" type="button"><i aria-hidden="true" class="bi bi-people-fill me-2"></i>العهدة والسائقين</button>
+</li>
+<li class="nav-item" role="presentation">
+<button aria-controls="records-content" aria-selected="false" class="nav-link" data-bs-target="#records-tab-content" data-bs-toggle="tab" id="records-tab" role="tab" type="button"><i aria-hidden="true" class="bi bi-journal-text me-2"></i>السجلات المرتبطة</button>
+</li>
+</ul>
+<!-- Tab panes -->
+<div class="tab-content pt-3" id="vehicleDetailsTabContent">
+<div aria-labelledby="info-tab" class="tab-pane fade show active" id="info-tab-content" role="tabpanel"></div>
+<div aria-labelledby="owner-driver-tab" class="tab-pane fade" id="owner-driver-tab-content" role="tabpanel"></div>
+<div aria-labelledby="records-tab" class="tab-pane fade" id="records-tab-content" role="tabpanel"></div>
+</div>
+</div>
+<div class="modal-footer justify-content-between">
+<div>
+<button class="btn btn-info" id="view-modal-print-btn" type="button"><i aria-hidden="true" class="bi bi-printer"></i> طباعة البطاقة</button>
+<button class="btn btn-secondary action-edit" id="view-modal-edit-btn" type="button"><i aria-hidden="true" class="bi bi-pencil"></i> تعديل</button>
+</div>
+<button class="btn btn-outline-secondary" data-bs-dismiss="modal" type="button">إغلاق</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Edit Vehicle Modal -->
+<div aria-hidden="true" class="modal fade" id="editVehicleModal" tabindex="-1">
+<div class="modal-dialog modal-xl">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">تعديل المركبة</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form class="vehicle-form" id="edit-vehicle-form" onsubmit="event.preventDefault(); updateVehicleHandler();">
+<!-- The form content will be dynamically generated by JS -->
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary action-edit" form="edit-vehicle-form" type="submit">حفظ</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Unified Add/Edit Part Log Modal -->
+<div aria-hidden="true" class="modal fade" id="partLogModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="part-log-modal-title">إضافة سجل - تومارى كةل و ثةل</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="part-log-form" onsubmit="event.preventDefault(); saveOrUpdatePartLogHandler();">
+<input id="part-log-id" type="hidden"/>
+<div class="row">
+<div class="col-md-12 mb-3">
+<label class="form-label" for="part-log-vehicle">1. اختر المركبة</label>
+<select class="form-select" id="part-log-vehicle" required=""></select>
+</div>
+</div>
+<div class="mb-3" id="part-log-vehicle-info" style="display: none;">
+<div class="p-2 rounded" style="background-color: rgba(255,255,255,0.05); border: 1px solid var(--secondary-color);">
+<small><strong>رقم اللوحة:</strong> <span id="part-log-info-plate"></span></small> | 
+                                    <small><strong>رقم الشاصي:</strong> <span id="part-log-info-chassis"></span></small> | 
+                                    <small><strong>الوحدة:</strong> <span id="part-log-info-unit"></span></small>
+</div>
+</div>
+<hr/>
+<div class="row mb-3">
+<div class="col-md-12">
+<label class="form-label" for="part-log-item-type">2. حدد العنصر</label>
+<select class="form-select" id="part-log-item-type" required="">
+<option value="battery">باترى</option>
+<option value="tire">تاير</option>
+<option value="jack">جةك</option>
+<option value="axle">ئاكسن</option>
+<option value="radiator">رادةتيَر</option>
+<option value="alternator">دينمو</option>
+<option value="compressor">كوَمبريَسةر</option>
+<option value="starter">سلف</option>
+<option value="hydraulic_pump">ثمب هيَدروليك</option>
+<option value="crankshaft">كرنك</option>
+<option value="spare_tank">دةبوي استاب</option>
+<option value="cover">ضادر</option>
+<option value="turbo">يَربو(ئاميَري بهيَزكرن)</option>
+<option value="battery_charger">شاحن باترى</option>
+<option value="engine">مةكينة - محرك</option>
+<option value="gearbox">صندوق</option>
+<option value="hino_water_motor">ماتور ئاظـــ هينو</option>
+<option value="generator_large">مولدة حجم كبير</option>
+<option value="generator_small">مولدة حجم صغير</option>
+<option value="fuel_trailer">مةقتورة سووتةمةنى</option>
+<option value="light_trailer">مةقتورة بلاجكتور</option>
+<option value="hook_body">بودى قلاب</option>
+<option value="wheel">ويل</option>
+<option value="kitchen_trailer">مقتورة مةتبخ</option>
+<option value="glass">جام</option>
+<option value="container">قوَتيك</option>
+<option value="seat">كوَشن</option>
+<option value="belt_guard">درع حزام</option>
+<option value="ecu">عقل</option>
+<option value="tractor_plow">خرماش تركتور</option>
+<option value="tools">عدة</option>
+</select>
+</div>
+</div>
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="part-log-maintenance-letter-number">رقم كتاب الصيانة</label><input class="form-control" id="part-log-maintenance-letter-number" type="text"/></div>
+<div class="col-md-6"><label class="form-label" for="part-log-maintenance-letter-date">تاريخ كتاب الصيانة</label><input class="form-control" id="part-log-maintenance-letter-date" type="date"/></div>
+</div>
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="part-log-entry-document-number">رقم مستند الإدخال</label><input class="form-control" id="part-log-entry-document-number" type="text"/></div>
+<div class="col-md-6"><label class="form-label" for="part-log-entry-document-date">تاريخ مستند الإدخال</label><input class="form-control" id="part-log-entry-document-date" type="date"/></div>
+</div>
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="part-log-exit-document-number">رقم مستند الاخراج</label><input class="form-control" id="part-log-exit-document-number" type="text"/></div>
+<div class="col-md-6"><label class="form-label" for="part-log-quantity">عدد القطع</label><input class="form-control" id="part-log-quantity" min="1" required="" type="number" value="1"/></div>
+</div>
+<div class="mb-3"><label class="form-label" for="part-log-plango-status">3. حدد حالة الإدخال (بلانكو)</label><select class="form-select" id="part-log-plango-status" required=""><option value="entered">تم الإدخال إلى البلانكو</option><option value="not_entered">لم يتم الإدخال إلى البلانكو</option></select></div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary" form="part-log-form" id="part-log-submit-btn" type="submit">حفظ السجل</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add/Edit Plango Aliat Modal -->
+<div aria-hidden="true" class="modal fade" id="addPlangoAliatModal" tabindex="-1">
+<div class="modal-dialog modal-xl">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="plango-aliat-modal-title">إضافة سجل جديد - بلانجو ئاليات</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="plango-aliat-form" onsubmit="event.preventDefault(); saveOrUpdatePlangoRecord('aliat');">
+<input id="plango-aliat-id" type="hidden"/>
+<div class="row mb-3">
+<div class="col-md-4"><label class="form-label" for="plango-aliat-doc-date">بةرواري مستند</label><input class="form-control" id="plango-aliat-doc-date" type="date"/></div>
+<div class="col-md-4"><label class="form-label" for="plango-aliat-doc-num">ذ.مستند</label><input class="form-control" id="plango-aliat-doc-num" type="text"/></div>
+<div class="col-md-4"><label class="form-label" for="plango-aliat-from-to">لة / بو</label><input class="form-control" id="plango-aliat-from-to" type="text"/></div>
+</div>
+<hr/>
+<h6>الكميات</h6>
+<div class="row mb-3">
+<div class="col-md-3"><label class="form-label" for="plango-aliat-amount-in">بري هاتوو</label><input class="form-control" id="plango-aliat-amount-in" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-aliat-amount-out">بري خةرج كراو</label><input class="form-control" id="plango-aliat-amount-out" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-aliat-unit-return">طةراوةي يةكة</label><input class="form-control" id="plango-aliat-unit-return" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-aliat-to-be-used">بةكاربيت</label><input class="form-control" id="plango-aliat-to-be-used" min="0" type="number" value="0"/></div>
+</div>
+<div class="row mb-3">
+<div class="col-md-4"><label class="form-label" for="plango-aliat-auction">مزايدة</label><input class="form-control" id="plango-aliat-auction" min="0" type="number" value="0"/></div>
+<div class="col-md-4"><label class="form-label" for="plango-aliat-loss">تةلةف</label><input class="form-control" id="plango-aliat-loss" min="0" type="number" value="0"/></div>
+<div class="col-md-4"><label class="form-label" for="plango-aliat-damage">خسارة</label><input class="form-control" id="plango-aliat-damage" min="0" type="number" value="0"/></div>
+</div>
+<hr/>
+<h6>هةلويستيَ كوطةه (حالة المستودع)</h6>
+<div class="row mb-3">
+<div class="col-md-3"><label class="form-label" for="plango-aliat-status-new">نوي</label><input class="form-control" id="plango-aliat-status-new" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-aliat-status-used">بكار هاتوو</label><input class="form-control" id="plango-aliat-status-used" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-aliat-status-oos">لةكار كةوتوو</label><input class="form-control" id="plango-aliat-status-oos" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-aliat-status-total">كو (المجموع)</label><input class="form-control" id="plango-aliat-status-total" readonly="" type="number"/></div>
+</div><hr/>
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="plango-aliat-general-status">هةلويستيَ طشتي</label><input class="form-control" id="plango-aliat-general-status" type="text"/></div>
+<div class="col-md-6"><label class="form-label" for="plango-aliat-notes">تيبيني</label><textarea class="form-control" id="plango-aliat-notes" rows="1"></textarea></div>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary action-add" form="plango-aliat-form" type="submit">حفظ السجل</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add/Edit Plango Parts & Tools Modal -->
+<div aria-hidden="true" class="modal fade" id="addPlangoPartToolModal" tabindex="-1">
+<div class="modal-dialog modal-xl">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="plango-part-tool-modal-title">إضافة سجل جديد - بلانجو كةل و ثةل</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="plango-part-tool-form" onsubmit="event.preventDefault(); saveOrUpdatePlangoRecord('part-tool');">
+<input id="plango-part-tool-id" type="hidden"/>
+<div class="row mb-3">
+<div class="col-md-4"><label class="form-label" for="plango-pt-doc-date">بةرواري مستند</label><input class="form-control" id="plango-pt-doc-date" type="date"/></div>
+<div class="col-md-4"><label class="form-label" for="plango-pt-doc-num">ذ.مستند</label><input class="form-control" id="plango-pt-doc-num" type="text"/></div>
+<div class="col-md-4"><label class="form-label" for="plango-pt-from-to">لة / بو</label><input class="form-control" id="plango-pt-from-to" type="text"/></div>
+</div>
+<hr/>
+<h6>الكميات</h6>
+<div class="row mb-3">
+<div class="col-md-3"><label class="form-label" for="plango-pt-amount-in">بري هاتوو</label><input class="form-control" id="plango-pt-amount-in" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-pt-amount-out">بري خةرج كراو</label><input class="form-control" id="plango-pt-amount-out" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-pt-unit-return">طةراوةي يةكة</label><input class="form-control" id="plango-pt-unit-return" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-pt-to-be-used">بةكاربيت</label><input class="form-control" id="plango-pt-to-be-used" min="0" type="number" value="0"/></div>
+</div>
+<div class="row mb-3">
+<div class="col-md-4"><label class="form-label" for="plango-pt-auction">مزايدة</label><input class="form-control" id="plango-pt-auction" min="0" type="number" value="0"/></div>
+<div class="col-md-4"><label class="form-label" for="plango-pt-loss">تةلةف</label><input class="form-control" id="plango-pt-loss" min="0" type="number" value="0"/></div>
+<div class="col-md-4"><label class="form-label" for="plango-pt-damage">خسارة</label><input class="form-control" id="plango-pt-damage" min="0" type="number" value="0"/></div>
+</div>
+<hr/>
+<h6>هةلويستيَ كوطةه (حالة المستودع)</h6>
+<div class="row mb-3">
+<div class="col-md-3"><label class="form-label" for="plango-pt-status-new">نوي</label><input class="form-control" id="plango-pt-status-new" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-pt-status-used">بكار هاتوو</label><input class="form-control" id="plango-pt-status-used" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-pt-status-oos">لةكار كةوتوو</label><input class="form-control" id="plango-pt-status-oos" min="0" type="number" value="0"/></div>
+<div class="col-md-3"><label class="form-label" for="plango-pt-status-total">كو (المجموع)</label><input class="form-control" id="plango-pt-status-total" readonly="" type="number"/></div>
+</div><hr/>
+<div class="row mb-3">
+<div class="col-md-6"><label class="form-label" for="plango-pt-general-status">هةلويستيَ طشتي</label><input class="form-control" id="plango-pt-general-status" type="text"/></div>
+<div class="col-md-6"><label class="form-label" for="plango-pt-notes">تيبيني</label><textarea class="form-control" id="plango-pt-notes" rows="1"></textarea></div>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary action-add" form="plango-part-tool-form" type="submit">حفظ السجل</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Column Import Modal -->
+<div aria-hidden="true" class="modal fade" id="columnImportModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">استيراد وتحديث عمود</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<p class="text-muted">تستخدم هذه الميزة لتحديث بيانات حقل واحد فقط لمجموعة من المركبات. يجب أن يحتوي ملف Excel على عمودين: الأول للمعرّف، والثاني للقيمة الجديدة.</p>
+<form id="column-import-form" onsubmit="event.preventDefault(); startColumnImport();">
+<div class="mb-3">
+<label class="form-label" for="import-target-field">1. اختر الحقل المراد تحديثه في النظام:</label>
+<select class="form-select" id="import-target-field" required="">
+<!-- Options will be populated by JS -->
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label" for="import-identifier-field">2. حدد حقل المطابقة (الموجود في العمود الأول بملف Excel):</label>
+<select class="form-select" id="import-identifier-field" required="">
+<option selected="" value="chassisNumber">رقم الشاصي (chassisNumber)</option>
+<option value="plateNumber">رقم اللوحة (plateNumber)</option>
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label" for="import-column-file-input">3. اختر ملف Excel:</label>
+<input accept=".xlsx, .xls" class="form-control" id="import-column-file-input" required="" type="file"/>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary" form="column-import-form" type="submit">بدء الاستيراد</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sell Vehicle Modal -->
+<div aria-hidden="true" class="modal fade" id="sellVehicleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">تسجيل عملية بيع مركبة</h5>
+                <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+            </div>
+            <div class="modal-body">
+                <p>أنت على وشك نقل المركبة <strong id="sell-vehicle-name"></strong> إلى قائمة المركبات المباعة.</p>
+                <form id="sell-vehicle-form" onsubmit="event.preventDefault(); confirmSellVehicle();">
+                    <input id="sell-vehicle-id" type="hidden"/>
+                    <div class="mb-3">
+                        <label class="form-label" for="sale-date">تاريخ البيع</label>
+                        <input class="form-control" id="sale-date" required="" type="date"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="sale-unit">الوحدة</label>
+                        <select class="form-select" id="sale-unit" required=""></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="sale-document-number">رقم كتاب البيع (اختياري)</label>
+                        <input class="form-control" id="sale-document-number" placeholder="أدخل رقم كتاب البيع" type="text"/>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+                <button class="btn btn-success" form="sell-vehicle-form" type="submit"><i aria-hidden="true" class="bi bi-cash-coin"></i> تأكيد البيع</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Edit Sold Vehicle Modal -->
+<div aria-hidden="true" class="modal fade" id="editSoldVehicleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">تعديل بيانات بيع المركبة</h5>
+                <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+            </div>
+            <div class="modal-body">
+                <p>تعديل معلومات بيع المركبة: <strong id="edit-sold-vehicle-name"></strong></p>
+                <form id="edit-sold-vehicle-form" onsubmit="event.preventDefault(); updateSoldVehicleHandler();">
+                    <input id="edit-sale-id" type="hidden"/>
+                    <div class="mb-3">
+                        <label class="form-label" for="edit-sale-date">تاريخ البيع</label>
+                        <input class="form-control" id="edit-sale-date" required="" type="date"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="edit-sale-unit">الوحدة</label>
+                        <select class="form-select" id="edit-sale-unit" required=""></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="edit-sale-document-number">رقم كتاب البيع (اختياري)</label>
+                        <input class="form-control" id="edit-sale-document-number" placeholder="أدخل رقم كتاب البيع" type="text"/>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+                <button class="btn btn-primary action-edit" form="edit-sold-vehicle-form" type="submit"><i aria-hidden="true" class="bi bi-save"></i> حفظ التعديلات</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Confirm Delete All Modal -->
+<div aria-hidden="true" class="modal fade" id="confirmDeleteAllModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content border-danger">
+<div class="modal-header bg-danger text-white">
+<h5 class="modal-title"><i aria-hidden="true" class="bi bi-exclamation-triangle-fill"></i> تأكيد الحذف النهائي</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<p>أنت على وشك حذف <strong>جميع</strong> المركبات من النظام. هذا الإجراء لا يمكن التراجع عنه.</p>
+<p>للتأكيد، يرجى كتابة كلمة "<strong>حذف</strong>" في الحقل أدناه:</p>
+<input autocomplete="off" class="form-control mb-3" id="delete-confirmation-input" type="text"/>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-danger action-delete" disabled="" id="final-delete-btn" type="button">نعم، قم بالحذف الآن</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Hidden file input for Excel import -->
+<input accept=".xlsx, .xls" id="import-vehicles-input" style="display: none;" type="file"/>
+<!-- ✨ إضافة: حقول إدخال مخفية لاستيراد بيانات بلانجو -->
+<input accept=".xlsx, .xls" id="import-plango-aliat-input" style="display: none;" type="file"/>
+<input accept=".xlsx, .xls" id="import-plango-parts-tools-input" style="display: none;" type="file"/>
+<div aria-hidden="true" class="modal fade" id="addUserModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">إضافة مستخدم جديد</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="add-user-form" onsubmit="event.preventDefault(); saveUserHandler();">
+<div class="mb-3">
+<label class="form-label" for="new-username">اسم المستخدم (للدخول)</label>
+<input class="form-control" id="new-username" pattern="[a-zA-Z0-9_]+" required="" title="يجب أن يحتوي على أحرف إنجليزية وأرقام وشرطة سفلية فقط." type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="new-user-full-name">الاسم الكامل</label>
+<input class="form-control" id="new-user-full-name" required="" type="text"/>
+</div><div class="mb-3"><label class="form-label" for="new-user-password">كلمة المرور</label><input class="form-control" id="new-user-password" required="" type="password"/><div class="mt-2">
+<small class="d-block mb-2" id="username-availability"></small>
+<div>
+<div class="progress" style="height: 5px;"><div class="progress-bar" id="password-strength-bar" role="progressbar"></div></div>
+<small class="form-text text-muted" id="password-strength-text"></small>
+</div>
+</div></div>
+<div class="mb-3">
+<label class="form-label" for="new-user-role">الدور (الصلاحية)</label>
+<select class="form-select" id="new-user-role" required="">
+    <option value="viewer">مشاهد</option>
+    <option value="editor">محرر</option>
+    <option value="fuel_manager">مدير وقود</option>
+    <option value="admin">مسؤول</option>
+</select>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary" form="add-user-form" type="submit">حفظ المستخدم</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Change Password Modal -->
+<div aria-hidden="true" class="modal fade" id="changePasswordModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">تغيير كلمة المرور</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="change-password-form" onsubmit="event.preventDefault(); handleChangePassword();">
+<input id="change-password-username" type="hidden"/>
+<div class="mb-3">
+<label>اسم المستخدم:</label>
+<p class="form-control-plaintext" id="display-username"></p>
+</div>
+<div class="mb-3"><label class="form-label" for="new-password">كلمة المرور الجديدة</label><input class="form-control" id="new-password" minlength="3" required="" type="password"/></div>
+<div class="mb-3"><label class="form-label" for="confirm-password">تأكيد كلمة المرور الجديدة</label><input class="form-control" id="confirm-password" required="" type="password"/></div>
+<div class="text-danger" id="password-match-error" style="display: none;">كلمتا المرور غير متطابقتين.</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary" form="change-password-form" type="submit">حفظ التغييرات</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Edit Role Modal -->
+<div aria-hidden="true" class="modal fade" id="editRoleModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">تعديل دور المستخدم</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="edit-role-form" onsubmit="event.preventDefault(); handleUpdateRole();">
+<input id="edit-role-username" type="hidden"/>
+<div class="mb-3">
+<label>اسم المستخدم:</label>
+<p class="form-control-plaintext" id="display-edit-role-username"></p>
+</div>
+<div class="mb-3">
+<label class="form-label" for="edit-user-role">الدور الجديد</label>
+<select class="form-select" id="edit-user-role" required="">
+<option value="viewer">مشاهد</option>
+<option value="editor">محرر</option>
+<option value="fuel_manager">مدير وقود</option>
+<option value="admin">مسؤول</option></select>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary" form="edit-role-form" type="submit">حفظ الدور</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ✨ إضافة: نافذة منبثقة جديدة لتغيير اسم المستخدم -->
+<div aria-hidden="true" class="modal fade" id="editUsernameModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">تغيير اسم المستخدم</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="edit-username-form" onsubmit="event.preventDefault(); handleUpdateUsername();">
+<input id="edit-username-old" type="hidden"/>
+<div class="mb-3">
+<label>اسم المستخدم الحالي:</label>
+<p class="form-control-plaintext" id="display-edit-username-old"></p>
+</div>
+<div class="mb-3">
+<label class="form-label" for="edit-username-new">اسم المستخدم الجديد</label>
+<input class="form-control" id="edit-username-new" pattern="[a-zA-Z0-9_]+" required="" title="يجب أن يحتوي على أحرف إنجليزية وأرقام وشرطة سفلية فقط." type="text"/>
+<small class="d-block mt-2" id="new-username-availability"></small>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary" form="edit-username-form" type="submit">حفظ اسم المستخدم</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add/Edit Note Modal -->
+<div aria-hidden="true" class="modal fade" id="addNoteModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="note-modal-title">تيَبيني</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="note-form" onsubmit="event.preventDefault(); saveNoteHandler();">
+<input id="note-id" type="hidden"/>
+<div class="mb-3">
+<label class="form-label" for="note-content">نص الملاحظة</label>
+<textarea class="form-control" id="note-content" required="" rows="5"></textarea>
+</div>
+<div class="mb-3">
+<label class="form-label" for="note-category">التصنيف</label>
+<select class="form-select" id="note-category" required="">
+<!-- Options will be populated by JS -->
+<option value="general">عام</option>
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label" for="note-reminder-date">تاريخ التذكير</label>
+<input class="form-control" id="note-reminder-date" required="" type="date"/>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary action-add" form="note-form" type="submit">حفظ الملاحظة</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Change Own Password Modal -->
+<div aria-hidden="true" class="modal fade" id="changeOwnPasswordModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">تغيير كلمة المرور الخاصة بك</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="change-own-password-form" onsubmit="event.preventDefault(); handleUpdateOwnPassword();">
+<div class="mb-3">
+<label class="form-label" for="current-password">كلمة المرور الحالية</label>
+<input class="form-control" id="current-password" required="" type="password"/>
+</div>
+<div class="mb-3"><label class="form-label" for="own-new-password">كلمة المرور الجديدة</label><input class="form-control" id="own-new-password" minlength="3" required="" type="password"/></div>
+<div class="mb-3"><label class="form-label" for="own-confirm-password">تأكيد كلمة المرور الجديدة</label><input class="form-control" id="own-confirm-password" required="" type="password"/></div>
+<div class="text-danger" id="own-password-match-error" style="display: none;">كلمتا المرور الجديدتان غير متطابقتين.</div>
+<div class="text-danger" id="current-password-error" style="display: none;">كلمة المرور الحالية غير صحيحة.</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">إلغاء</button>
+<button class="btn btn-primary" form="change-own-password-form" type="submit">حفظ التغييرات</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Login Screen -->
+<div id="login-overlay" style="display:none;">
+	<!-- ✨ تم استبدال التصميم القديم بالتصميم الجديد من login.html -->
+	<div class="login-bg-effects"></div>
+	<div class="login-box">
+		<div class="camo-pattern"></div>
+		<div class="card-header">
+			<!-- ✨ تحسين: وضع الشعار والنجوم في حاوية واحدة لتنسيق أفضل -->
+			<div class="login-header-icon-container">
+				<div class="login-star star-left"><i class="bi bi-star-fill"></i></div>
+				<div class="login-logo-emblem">
+					<img alt="شعار النظام" class="login-header-logo-img" src="logo.png"/>
+				</div>
+				<div class="login-star star-right"><i class="bi bi-star-fill"></i></div>
+			</div>
+			<h2>تسجيل الدخول إلى النظام</h2>
+			<p>الرجاء إدخال بيانات الاعتماد الخاصة بك</p>
+			<div class="login-progress-bar">
+				<div class="login-progress"></div>
+			</div>
+		</div>
+		<div class="card-body">
+			<form id="login-form">
+				<div class="input-group has-validation mb-4">
+					<span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+					<div class="form-floating">
+						<input autocomplete="username" class="form-control" id="username" placeholder="اسم المستخدم" required="" type="text"/>
+						<label for="username">اسم المستخدم</label>
+					</div>
+				</div>
+
+				<div class="input-group has-validation mb-4">
+					<span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+					<div class="form-floating">
+						<input autocomplete="current-password" class="form-control" id="password" placeholder="كلمة المرور" required="" type="password"/>
+						<label for="password">كلمة المرور</label>
+					</div>
+					<button class="btn btn-outline-secondary" id="toggle-password" title="إظهار/إخفاء كلمة المرور" type="button">
+						<i class="bi bi-eye-fill"></i>
+					</button>
+				</div>
+				<button class="btn-login w-100" type="submit">تسجيل الدخول <i class="bi bi-box-arrow-in-right"></i></button>
+				
+				<div class="text-danger mt-3 text-center" id="login-error" style="display: none;"></div>
+				
+				<div class="login-lockout-message mt-3" id="login-lockout-message" style="display: none;">
+					<i aria-hidden="true" class="bi bi-shield-exclamation"></i>
+					<p>تم حظر محاولات الدخول مؤقتاً لأسباب أمنية.<br/>يرجى المحاولة مرة أخرى بعد: <strong id="lockout-timer">15</strong> ثانية.</p>
+				</div>
+
+				<div class="security-notice">
+					<strong>تنبيه أمني:</strong> هذا النظام مخصص للاستخدام العسكري فقط. أي دخول غير مصرح به سيعرض المسؤول للمحاسبة القانونية.
+				</div>
+			</form>
+		</div>
+	</div>
+	<!-- ✨ إضافة: شريط معلومات كتابي متحرك في أسفل الشاشة -->
+	<div class="login-info-bar">
+		<div class="login-info-content">
+			<div class="info-item"><i class="bi bi-exclamation-triangle-fill"></i> تحذير: هذا النظام مخصص للاستخدام العسكري فقط.</div>
+			<div class="info-item"><i class="bi bi-shield-lock-fill"></i> أي محاولة اختراق أو وصول غير مصرح به ستعرضك للمساءلة القانونية الصارمة.</div>
+			<div class="info-item"><i class="bi bi-info-circle-fill"></i> نظام ادارة السيارات العسكرية في فرقة روذ.</div>
+			<div class="info-item"><i class="bi bi-c-circle"></i> إصدار 2024 - جميع الحقوق محفوظة.</div>
+			
+			<!-- تكرار المحتوى لضمان استمرارية الحركة -->
+			<div class="info-item"><i class="bi bi-exclamation-triangle-fill"></i> تحذير: هذا النظام مخصص للاستخدام العسكري فقط.</div>
+			<div class="info-item"><i class="bi bi-shield-lock-fill"></i> أي محاولة اختراق أو وصول غير مصرح به ستعرضك للمساءلة القانونية الصارمة.</div>
+			<div class="info-item"><i class="bi bi-info-circle-fill"></i> نظام ادارة السيارات العسكرية في فرقة روذ.</div>
+			<div class="info-item"><i class="bi bi-c-circle"></i> إصدار 2024 - جميع الحقوق محفوظة.</div>
+		</div>
+	</div>
+</div>
+
+<!-- مساعدات واجهة المستخدم: إشعار، سبينر، شاشة قفل، مساعد الاختصارات -->
+<div class="notification" id="notification" style="display:none;"></div>
+<div aria-hidden="true" class="spinner-container" id="spinner-container" style="display:none;">
+<div aria-label="جارٍ التحميل" class="spinner" role="status"></div>
+</div>
+<div class="lock-screen" id="lock-screen" style="display:none;">
+<div class="lock-card">
+<h3>قفل الشاشة</h3>
+<div class="pin-input">
+<input aria-label="PIN digit 1" inputmode="numeric" maxlength="1" type="password"/>
+<input aria-label="PIN digit 2" inputmode="numeric" maxlength="1" type="password"/>
+<input aria-label="PIN digit 3" inputmode="numeric" maxlength="1" type="password"/>
+<input aria-label="PIN digit 4" inputmode="numeric" maxlength="1" type="password"/>
+</div>
+<button class="btn btn-primary" onclick="unlockScreen()">فتح</button>
+</div>
+</div>
+<div class="shortcuts-help" id="shortcuts-help" style="display:none;">
+<h5>اختصارات لوحة المفاتيح</h5>
+<div class="shortcut-item"><span>Alt + L</span><span>قفل الشاشة</span></div>
+<div class="shortcut-item"><span>Alt + F</span><span>بحث سريع</span></div>
+<div class="shortcut-item"><span>Alt + N</span><span>إضافة</span></div>
+<div class="shortcut-item"><span>Alt + I</span><span>استيراد</span></div>
+<div class="shortcut-item"><span>Alt + E</span><span>تصدير</span></div>
+<div class="shortcut-item"><span>Alt + P</span><span>طباعة</span></div>
+</div>
+    </div> <!-- end of app -->
+<!-- Bootstrap bundle (includes Popper) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- db.js merged into script.js -->
+<script src="script.js"></script></body>
+</html>
